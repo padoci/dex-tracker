@@ -18,7 +18,7 @@ export const DEX_TYPE_LABELS: Record<DexType, string> = {
 
 export const FORM_CATEGORY_LABELS: Record<Exclude<FormCategory, 'base'>, string> = {
   regional: 'Regional',
-  form: 'Forms',
+  form: 'Alternate',
   gender: 'Gender',
   cosmetic: 'Cosmetic',
 };

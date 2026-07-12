@@ -8,14 +8,26 @@ const TOGGLES: { dex: DexType; icon: string; title: string }[] = [
   { dex: 'shiny', icon: '★', title: 'Shiny' },
 ];
 
-export const PokemonCard = memo(function PokemonCard({ entry }: { entry: DexEntry }) {
+export const PokemonCard = memo(function PokemonCard({
+  entry,
+  dexType,
+}: {
+  entry: DexEntry;
+  dexType: DexType;
+}) {
   const flags = useProgressStore((s) => s.entries[entry.key]);
   const toggle = useProgressStore((s) => s.toggle);
-  const [spriteFailed, setSpriteFailed] = useState(false);
-  const shiny = flags?.shiny === true;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  // Browsing the Shiny dex shows shiny artwork; done-state follows the active dex.
+  const shinyView = dexType === 'shiny';
+  const done = flags?.[dexType] === true;
+  const src = spriteUrl(entry.key, shinyView);
 
   return (
-    <div className={`card ${flags?.living ? 'card-owned' : ''}`} data-key={entry.key}>
+    <div
+      className={`card ${done ? 'card-owned' : ''} ${shinyView ? 'card-shiny-view' : ''}`}
+      data-key={entry.key}
+    >
       <a
         className="card-link"
         href={serebiiUrl(entry.name)}
@@ -24,18 +36,19 @@ export const PokemonCard = memo(function PokemonCard({ entry }: { entry: DexEntr
         title={`Open ${entry.name} on Serebii`}
       >
         <div className="card-sprite">
-          {spriteFailed ? (
+          {failedSrc === src ? (
             <span className="sprite-fallback" aria-hidden>
               ?
             </span>
           ) : (
             <img
-              src={spriteUrl(entry.key, shiny)}
+              src={src}
               alt={`${entry.name}${entry.formName ? ` (${entry.formName})` : ''}`}
               loading="lazy"
+              decoding="async"
               width={96}
               height={96}
-              onError={() => setSpriteFailed(true)}
+              onError={() => setFailedSrc(src)}
             />
           )}
         </div>

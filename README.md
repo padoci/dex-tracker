@@ -2,7 +2,9 @@
 
 A static web app for tracking Pokémon HOME dex completion — **Living Dex** (one of every
 form) and **Shiny Dex** — across all 1025 species and every form that can exist in HOME
-(1182 entries: regionals, distinct forms, gender differences, and cosmetic variants).
+(1234 entries: regionals, distinct forms, gender differences, and cosmetic variants
+including all 28 Unown, Vivillon patterns, Flabébé-line colours, Furfrou trims, and
+Alcremie creams — Alcremie sweet decorations are not tracked separately).
 
 ## Features
 
@@ -62,6 +64,9 @@ that game's era*:
 - Scarlet/Violet and Sword/Shield flags come from Showdown legality data and include
   HOME-transferable species, not just wild encounters.
 - Version exclusives within a pair (e.g. Scarlet vs Violet) are not distinguished.
+- Legends: Arceus is granted only to base/Hisuian formes of Hisui-dex species; alternate
+  formes that are genuinely catchable there (White-Striped Basculin, Origin trio, …) are
+  listed explicitly in `availability-overrides.json`.
 - Pokémon GO availability is coarse (events/regionals rotate); edit
   `go-unreleased.json` as releases catch up.
 - Corrections are one-line edits to `availability-overrides.json` followed by

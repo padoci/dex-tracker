@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #f4f5f7;
   --card-bg: #ffffff;
   --border: #d8dbe0;
@@ -7,8 +7,25 @@
   --muted: #6b7280;
   --accent: #e3350d;
   --accent-soft: #fdeae5;
+  --shiny-soft: #fcf3d4;
   --ok: #16a34a;
+  /* Type swatches are pastel; always pair them with dark text. */
+  --on-type: #1d2129;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c;
+    --card-bg: #1f232b;
+    --border: #3a4150;
+    --text: #e7e9ee;
+    --muted: #9aa1ad;
+    --accent: #f0553a;
+    --accent-soft: #46231c;
+    --shiny-soft: #3d3417;
+    --ok: #22c55e;
+  }
 }
 
 * {
@@ -19,6 +36,22 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .app {
@@ -139,6 +172,7 @@ body {
   padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
+  background: var(--card-bg);
 }
 
 .filter-row select {
@@ -164,10 +198,40 @@ body {
   text-transform: capitalize;
 }
 
-.chip-on {
+.chip.chip-on {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+/* Type chips keep their type colour: muted tint when off, full swatch when on.
+   (.chip.chip-on outranks .type-* so the selected state always wins.) */
+.chip[class*='type-'] {
+  background: color-mix(in srgb, var(--type-c) 30%, var(--card-bg));
+  border-color: color-mix(in srgb, var(--type-c) 60%, var(--border));
+}
+
+.chip.chip-on[class*='type-'] {
+  background: var(--type-c);
+  border-color: var(--text);
+  color: var(--on-type);
+  font-weight: 600;
+}
+
+.reset-filters {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.reset-filters:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Grid */
@@ -213,6 +277,11 @@ body {
 
 .card-owned {
   background: var(--accent-soft);
+}
+
+/* In the Shiny dex view, "done" reads gold instead of the living tint. */
+.card-shiny-view.card-owned {
+  background: var(--shiny-soft);
 }
 
 .card-link {
@@ -272,7 +341,8 @@ body {
   font-size: 0.65rem;
   padding: 1px 6px;
   border-radius: 4px;
-  background: var(--border);
+  background: var(--type-c, var(--border));
+  color: var(--on-type);
   text-transform: capitalize;
 }
 
@@ -324,25 +394,25 @@ body {
   color: var(--muted);
 }
 
-/* Type colors */
-.type-normal { background: #d5d5c3; }
-.type-fire { background: #f5b171; }
-.type-water { background: #9db7f5; }
-.type-electric { background: #fbe273; }
-.type-grass { background: #9fd68c; }
-.type-ice { background: #bce6e6; }
-.type-fighting { background: #e09489; }
-.type-poison { background: #cf9bcf; }
-.type-ground { background: #e6d3a3; }
-.type-flying { background: #c6b7f5; }
-.type-psychic { background: #fa9fb8; }
-.type-bug { background: #c9d178; }
-.type-rock { background: #d1c17d; }
-.type-ghost { background: #a292bc; }
-.type-dragon { background: #a27dfa; }
-.type-dark { background: #a29288; }
-.type-steel { background: #c4c4db; }
-.type-fairy { background: #f4bdc9; }
+/* Type colors (consumed via var(--type-c) by .type-badge and the filter chips) */
+.type-normal { --type-c: #d5d5c3; }
+.type-fire { --type-c: #f5b171; }
+.type-water { --type-c: #9db7f5; }
+.type-electric { --type-c: #fbe273; }
+.type-grass { --type-c: #9fd68c; }
+.type-ice { --type-c: #bce6e6; }
+.type-fighting { --type-c: #e09489; }
+.type-poison { --type-c: #cf9bcf; }
+.type-ground { --type-c: #e6d3a3; }
+.type-flying { --type-c: #c6b7f5; }
+.type-psychic { --type-c: #fa9fb8; }
+.type-bug { --type-c: #c9d178; }
+.type-rock { --type-c: #d1c17d; }
+.type-ghost { --type-c: #a292bc; }
+.type-dragon { --type-c: #a27dfa; }
+.type-dark { --type-c: #a29288; }
+.type-steel { --type-c: #c4c4db; }
+.type-fairy { --type-c: #f4bdc9; }
 
 .footer {
   margin-top: 24px;

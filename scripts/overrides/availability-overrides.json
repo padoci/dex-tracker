@@ -1,15 +1,21 @@
 {
-  "comment": "Last-pass manual corrections applied after the heuristics in generate-data.mts. Keyed by entry key. 'add'/'remove' are game ids: sv, swsh, bdsp, pla, lgpe, go.",
+  "comment": "Last-pass manual corrections applied after the heuristics in generate-data.mts. Keyed by entry key. 'add'/'remove' are game ids: sv, swsh, bdsp, pla, lgpe, go. PLA is only auto-granted to base/Hisuian formes, so alternate formes that ARE catchable in PLA need an explicit 'add' here.",
   "overrides": {
     "vulpix-alola": { "add": ["pla"] },
     "ninetales-alola": { "add": ["pla"] },
     "dialga-origin": { "add": ["pla"] },
     "palkia-origin": { "add": ["pla"] },
     "giratina-origin": { "add": ["pla"] },
+    "basculin": { "remove": ["pla"] },
     "basculin-whitestriped": { "add": ["pla"] },
+    "basculegion-f": { "add": ["pla"] },
+    "burmy-sandy": { "add": ["pla"] },
+    "burmy-trash": { "add": ["pla"] },
+    "wormadam-sandy": { "add": ["pla"] },
+    "wormadam-trash": { "add": ["pla"] },
+    "shellos-east": { "add": ["pla"] },
+    "gastrodon-east": { "add": ["pla"] },
     "ursaluna-bloodmoon": { "remove": ["pla"] },
-    "phione": { "remove": ["bdsp"] },
-    "manaphy": { "remove": [] },
     "meltan": { "add": ["go", "lgpe"], "remove": ["sv", "swsh"] },
     "melmetal": { "add": ["go", "lgpe"], "remove": ["sv", "swsh"] }
   }

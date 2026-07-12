@@ -31,7 +31,7 @@ export default function App() {
       <Header stats={stats} validKeys={validKeys} />
       <StatsPanel stats={stats} dexType={filters.dexType} />
       <FilterBar filters={filters} onChange={setFilters} resultCount={filtered.length} />
-      <DexGrid entries={filtered} />
+      <DexGrid entries={filtered} dexType={filters.dexType} />
       <footer className="footer">
         <p>
           Game availability is approximate (dex membership ≈ obtainable); Pokémon GO data
