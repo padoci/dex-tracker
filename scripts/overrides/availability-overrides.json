@@ -1,0 +1,16 @@
+{
+  "comment": "Last-pass manual corrections applied after the heuristics in generate-data.mts. Keyed by entry key. 'add'/'remove' are game ids: sv, swsh, bdsp, pla, lgpe, go.",
+  "overrides": {
+    "vulpix-alola": { "add": ["pla"] },
+    "ninetales-alola": { "add": ["pla"] },
+    "dialga-origin": { "add": ["pla"] },
+    "palkia-origin": { "add": ["pla"] },
+    "giratina-origin": { "add": ["pla"] },
+    "basculin-whitestriped": { "add": ["pla"] },
+    "ursaluna-bloodmoon": { "remove": ["pla"] },
+    "phione": { "remove": ["bdsp"] },
+    "manaphy": { "remove": [] },
+    "meltan": { "add": ["go", "lgpe"], "remove": ["sv", "swsh"] },
+    "melmetal": { "add": ["go", "lgpe"], "remove": ["sv", "swsh"] }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "comment": "National Dex numbers of species believed NOT yet obtainable in Pokemon GO. GO availability is inherently approximate (event rotations, regionals); the UI labels it as such. Edit this list as GO releases catch up.",
+  "species": [
+    890,
+    896, 897, 898,
+    984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995,
+    1001, 1002, 1003, 1004,
+    1005, 1006, 1007, 1008,
+    1009, 1010,
+    1014, 1015, 1016, 1017,
+    1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "dex-tracker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "tsx scripts/generate-data.mts",
+    "dev": "vite",
+    "prebuild": "tsx scripts/generate-data.mts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "generate-data": "tsx scripts/generate-data.mts",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@pkmn/dex": "^0.10.11",
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^26.1.1",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.9"
+  }
+}

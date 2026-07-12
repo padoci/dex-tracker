@@ -1,0 +1,63 @@
+# HOME Dex Tracker
+
+A static web app for tracking Pokémon HOME dex completion — **Caught** (National Dex),
+**Living Dex** (one of every form), and **Shiny Dex** — across all 1025 species and
+their regional/alternate forms (1178 entries).
+
+## Features
+
+- ✅ Three independent toggles per Pokémon/form: caught, living, shiny
+- 🔎 Filter by generation, type, completion status (per dex type), obtainable game, and name/number search
+- 🎮 Game availability chips per entry (Scarlet/Violet, Sword/Shield, BDSP, Legends: Arceus, Let's Go, GO) for planning catching sessions
+- 📊 Progress bars overall and per generation
+- 💾 Progress lives in your browser's localStorage, with JSON export/import backup
+- 🚫 No backend, no account — deployable as plain static files (GitHub Pages workflow included)
+
+## Usage
+
+```sh
+npm install
+npm run dev        # local dev server
+npm run build      # type-check + production build to dist/
+npm test           # Playwright smoke tests against a preview build
+```
+
+To publish on GitHub Pages: enable Pages (source: GitHub Actions) in the repo settings;
+the included workflow deploys on every push to `main`. The Vite `base` is `/dex-tracker/` —
+change it in `vite.config.ts` if your repo is named differently.
+
+**Back up your progress** with the Export button — localStorage is per-browser and can be
+cleared by the browser.
+
+## Data
+
+`src/data/pokedex.json` is generated from
+[`@pkmn/dex`](https://www.npmjs.com/package/@pkmn/dex) (Pokémon Showdown's data layer)
+plus curated overrides. It is not committed — `npm run dev` and `npm run build`
+regenerate it automatically, or run it directly:
+
+```sh
+npm run generate-data
+```
+
+- `scripts/overrides/form-rules.json` — which forms are included/excluded (battle-only,
+  cosmetic event forms, etc. are excluded; Ogerpon masks, Origin formes etc. are kept)
+- `scripts/overrides/hisui-dex.json` — Legends: Arceus roster
+- `scripts/overrides/go-unreleased.json` — species not yet released in Pokémon GO
+- `scripts/overrides/availability-overrides.json` — last-pass per-entry corrections
+
+Sprites are hotlinked from Pokémon Showdown's HOME-style render set at runtime, with a
+placeholder fallback when an image is unavailable.
+
+### Availability caveats
+
+"Obtainable in game X" is an approximation of *can be obtained in or transferred within
+that game's era*:
+
+- Scarlet/Violet and Sword/Shield flags come from Showdown legality data and include
+  HOME-transferable species, not just wild encounters.
+- Version exclusives within a pair (e.g. Scarlet vs Violet) are not distinguished.
+- Pokémon GO availability is coarse (events/regionals rotate); edit
+  `go-unreleased.json` as releases catch up.
+- Corrections are one-line edits to `availability-overrides.json` followed by
+  `npm run generate-data`.
