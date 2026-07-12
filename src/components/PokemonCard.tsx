@@ -92,7 +92,11 @@ export const PokemonCard = memo(function PokemonCard({
               }
             >
               {g.toUpperCase()}
-              {pack && <sup className="dlc-mark">DLC</sup>}
+              {pack && (
+                <sup className="dlc-mark" aria-hidden>
+                  +
+                </sup>
+              )}
             </span>
           );
         })}

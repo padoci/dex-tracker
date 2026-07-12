@@ -79,7 +79,7 @@ test('DLC-gated availability is marked and filterable', async ({ page }) => {
   await page.getByLabel('Search').fill('tauros');
   const swshChip = page.locator('.card[data-key="tauros"] .game-swsh');
   await expect(swshChip).toHaveClass(/game-chip-dlc/);
-  await expect(swshChip.locator('.dlc-mark')).toHaveText('DLC');
+  await expect(swshChip.locator('.dlc-mark')).toBeVisible();
 
   // A base-Paldea species (Lechonk) carries no DLC mark on its SV chip.
   await page.getByLabel('Search').fill('lechonk');

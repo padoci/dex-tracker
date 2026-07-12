@@ -98,7 +98,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           </button>
         ))}
         <button
-          className={`chip chip-dlc ${filters.dlcOnly ? 'chip-on' : ''}`}
+          className={`chip ${filters.dlcOnly ? 'chip-on' : ''}`}
           aria-pressed={filters.dlcOnly}
           title="Show only Pokémon that require a paid DLC/expansion to obtain in-game (in a selected game, if any)"
           onClick={() => set({ dlcOnly: !filters.dlcOnly })}
