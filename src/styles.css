@@ -298,6 +298,43 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+/* Segmented control (DLC availability): chips butted together as one unit. */
+.chip-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* Collapsible Generation & Type section keeps the long chip rows out of the way. */
+.filter-more {
+  margin-top: 2px;
+}
+
+.filter-more > summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 2px 0;
+  width: fit-content;
+  list-style-position: inside;
+}
+
+.filter-more > summary:hover {
+  color: var(--accent);
+}
+
+.filter-more-count {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+.filter-more[open] > summary {
+  margin-bottom: 4px;
+}
+
 .card-sprite {
   height: 96px;
   display: flex;
@@ -394,26 +431,26 @@ summary:focus-visible {
   color: var(--muted);
 }
 
-/* DLC-gated availability: the species is only obtainable in this game through a
-   paid expansion. Marked with an accent outline and a small "DLC" superscript. */
+/* DLC-gated availability: obtainable in this game only via a paid expansion.
+   Kept quiet — accent text and a small raised "+" rather than a loud fill. */
 .game-chip-dlc {
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
   color: var(--accent);
-  background: var(--accent-soft);
 }
 
 .dlc-mark {
-  font-size: 0.5rem;
   font-weight: 700;
-  margin-left: 2px;
-  letter-spacing: 0.02em;
   vertical-align: super;
+  font-size: 0.8em;
+  line-height: 0;
+  margin-left: 1px;
 }
 
-/* "DLC only" filter chip keeps the accent identity when off, fills when on. */
-.chip-dlc:not(.chip-on) {
-  border-color: var(--accent);
+/* Inline "SV+" example used in the footer legend. */
+.dlc-legend {
   color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Type colors (consumed via var(--type-c) by .type-badge and the filter chips) */

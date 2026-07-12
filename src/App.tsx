@@ -35,7 +35,9 @@ export default function App() {
       <footer className="footer">
         <p>
           Game availability is approximate (dex membership ≈ obtainable); Pokémon GO data
-          especially so. Progress is stored in this browser — use Export backup regularly.
+          especially so. A game chip marked <span className="dlc-legend">SV<sup>+</sup></span>{' '}
+          means that game reaches the Pokémon only through paid DLC (hover for the pack).
+          Progress is stored in this browser — use Export backup regularly.
         </p>
       </footer>
     </div>

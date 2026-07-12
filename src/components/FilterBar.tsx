@@ -16,6 +16,19 @@ const TYPES = [
 const GAMES: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
 const DEX_TYPES: DexType[] = ['living', 'shiny'];
 const FORM_CATEGORIES = Object.keys(FORM_CATEGORY_LABELS) as Exclude<FormCategory, 'base'>[];
+const DLC_OPTIONS: { value: Filters['dlc']; label: string; title: string }[] = [
+  { value: 'all', label: 'Any', title: 'No DLC filter' },
+  {
+    value: 'without',
+    label: 'No DLC',
+    title: 'Only Pokémon obtainable without paid DLC (within a selected game, if any)',
+  },
+  {
+    value: 'only',
+    label: 'DLC only',
+    title: 'Only Pokémon that require paid DLC to obtain (within a selected game, if any)',
+  },
+];
 
 interface Props {
   filters: Filters;
@@ -42,8 +55,10 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
     filters.generations.size === 0 &&
     filters.types.size === 0 &&
     filters.games.size === 0 &&
-    !filters.dlcOnly &&
+    filters.dlc === 'all' &&
     sameSet(filters.formCategories, DEFAULT_FILTERS.formCategories);
+
+  const taxonomyActive = filters.generations.size + filters.types.size;
 
   return (
     <div className="filter-bar">
@@ -97,14 +112,20 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
             {GAME_LABELS[g]}
           </button>
         ))}
-        <button
-          className={`chip chip-dlc ${filters.dlcOnly ? 'chip-on' : ''}`}
-          aria-pressed={filters.dlcOnly}
-          title="Show only Pokémon that require a paid DLC/expansion to obtain in-game (in a selected game, if any)"
-          onClick={() => set({ dlcOnly: !filters.dlcOnly })}
-        >
-          DLC only
-        </button>
+        <span className="chip-row-label">DLC:</span>
+        <span className="chip-group" role="group" aria-label="DLC availability">
+          {DLC_OPTIONS.map((o) => (
+            <button
+              key={o.value}
+              className={`chip ${filters.dlc === o.value ? 'chip-on' : ''}`}
+              aria-pressed={filters.dlc === o.value}
+              title={o.title}
+              onClick={() => set({ dlc: o.value })}
+            >
+              {o.label}
+            </button>
+          ))}
+        </span>
         <span className="chip-row-label">Forms:</span>
         {FORM_CATEGORIES.map((c) => (
           <button
@@ -117,30 +138,38 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           </button>
         ))}
       </div>
-      <div className="filter-row chips">
-        {GENERATIONS.map((gen) => (
-          <button
-            key={gen}
-            className={`chip ${filters.generations.has(gen) ? 'chip-on' : ''}`}
-            aria-pressed={filters.generations.has(gen)}
-            onClick={() => set({ generations: toggleInSet(filters.generations, gen) })}
-          >
-            Gen {gen}
-          </button>
-        ))}
-      </div>
-      <div className="filter-row chips">
-        {TYPES.map((t) => (
-          <button
-            key={t}
-            className={`chip type-${t} ${filters.types.has(t) ? 'chip-on' : ''}`}
-            aria-pressed={filters.types.has(t)}
-            onClick={() => set({ types: toggleInSet(filters.types, t) })}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
+      <details className="filter-more">
+        <summary>
+          Generation &amp; type
+          {taxonomyActive > 0 && <span className="filter-more-count">{taxonomyActive} active</span>}
+        </summary>
+        <div className="filter-row chips">
+          <span className="chip-row-label">Gen:</span>
+          {GENERATIONS.map((gen) => (
+            <button
+              key={gen}
+              className={`chip ${filters.generations.has(gen) ? 'chip-on' : ''}`}
+              aria-pressed={filters.generations.has(gen)}
+              onClick={() => set({ generations: toggleInSet(filters.generations, gen) })}
+            >
+              Gen {gen}
+            </button>
+          ))}
+        </div>
+        <div className="filter-row chips">
+          <span className="chip-row-label">Type:</span>
+          {TYPES.map((t) => (
+            <button
+              key={t}
+              className={`chip type-${t} ${filters.types.has(t) ? 'chip-on' : ''}`}
+              aria-pressed={filters.types.has(t)}
+              onClick={() => set({ types: toggleInSet(filters.types, t) })}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </details>
     </div>
   );
 }
