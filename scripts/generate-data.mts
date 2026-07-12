@@ -13,7 +13,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-type GameId = 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
+type GameId = 'za' | 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
+
+const GAME_ORDER: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
 type FormCategory = 'base' | 'regional' | 'form' | 'gender' | 'cosmetic';
 
 interface DexEntry {
@@ -39,6 +41,7 @@ const formRules = readJson('form-rules.json') as {
   cosmeticKeys: string[];
 };
 const hisuiSpecies = new Set<number>(readJson('hisui-dex.json').species);
+const zaSpecies = new Set<number>(readJson('za-dex.json').species);
 const goUnreleased = new Set<number>(readJson('go-unreleased.json').species);
 const availabilityOverrides = readJson('availability-overrides.json').overrides as Record<
   string,
@@ -121,6 +124,9 @@ for (const s of g9.species.all()) {
   if (hisuiSpecies.has(s.num) && (isHisuian || (isBase && !speciesWithHisuianForm.has(s.num)))) {
     games.add('pla');
   }
+  // Legends: Z-A rosters base formes (both genders); other formes obtainable
+  // there (Eternal Flower Floette, Zygarde 10%, …) come from overrides.
+  if (zaSpecies.has(s.num) && (isBase || formCategory === 'gender')) games.add('za');
   if (s.num <= KANTO_MAX && (isBase || isAlolan)) games.add('lgpe');
   if (!goUnreleased.has(s.num)) games.add('go');
 
@@ -156,7 +162,7 @@ for (const s of g9.species.all()) {
     formName: s.forme || null,
     generation: speciesGen(s.num),
     types: s.types.map((t) => t.toLowerCase()),
-    games: (['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'] as GameId[]).filter((g) => games.has(g)),
+    games: GAME_ORDER.filter((g) => games.has(g)),
     formCategory,
   });
 }
@@ -189,7 +195,7 @@ for (const s of g9.species.all()) {
         ...base,
         key: cKey,
         formName: forme,
-        games: (['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'] as GameId[]).filter((g) => games.has(g)),
+        games: GAME_ORDER.filter((g) => games.has(g)),
         formCategory: 'cosmetic',
       });
     }
@@ -237,6 +243,13 @@ expect('sawsbuck-winter', (e) => e.formCategory === 'cosmetic', 'Sawsbuck season
 expect('flabebe-blue', (e) => e.formCategory === 'cosmetic', 'Flabébé colours included');
 expect('furfrou-star', (e) => e.formCategory === 'cosmetic', 'Furfrou trims included');
 expect('alcremie-saltedcream', (e) => e.formCategory === 'cosmetic', 'all Alcremie creams included');
+expect('chikorita', (e) => e.games.includes('za'), 'Z-A starter');
+expect('floette-eternal', (e) => e.formCategory === 'form' && e.games.includes('za') && !e.games.includes('go') && !e.games.includes('sv'), 'Eternal Flower obtainable in Z-A only');
+expect('zygarde-10', (e) => e.games.includes('za'), 'Zygarde 10% in Z-A');
+expect('meowstic-f', (e) => e.games.includes('za'), 'gender formes share Z-A availability');
+expect('gourgeist-super', (e) => e.games.includes('za'), 'Pumpkaboo/Gourgeist sizes in Z-A');
+expect('flabebe-blue', (e) => e.games.includes('za'), 'cosmetic formes inherit Z-A from base');
+expect('raichu-alola', (e) => !e.games.includes('za'), 'regional formes not in Z-A');
 expect('zoroark-hisui', (e) => e.games.includes('pla') && !e.games.includes('bdsp'), 'pla yes, bdsp no');
 expect('zoroark', (e) => !e.games.includes('pla') && e.games.includes('sv'), 'no pla, sv yes');
 expect('kingambit', (e) => e.games.includes('sv') && !e.games.includes('swsh'), 'sv only');

@@ -13,7 +13,7 @@ const TYPES = [
   'normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground',
   'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
 ];
-const GAMES: GameId[] = ['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
+const GAMES: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
 const DEX_TYPES: DexType[] = ['living', 'shiny'];
 const FORM_CATEGORIES = Object.keys(FORM_CATEGORY_LABELS) as Exclude<FormCategory, 'base'>[];
 

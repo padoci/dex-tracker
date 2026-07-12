@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-// 1025 base + 57 regional + 29 form + 4 gender (cosmetic hidden by default)
-const DEFAULT_VISIBLE = 1115;
+// 1025 base + 57 regional + 30 form + 4 gender (cosmetic hidden by default)
+const DEFAULT_VISIBLE = 1116;
 // + 119 cosmetic (Vivillon patterns, all 28 Unown, Flabébé colours, Furfrou trims, …)
-const WITH_COSMETIC = 1234;
+const WITH_COSMETIC = 1235;
 
 test('loads the dex grid with default form categories', async ({ page }) => {
   await page.goto('/');
@@ -64,6 +64,13 @@ test('shiny dex view highlights shiny completion', async ({ page }) => {
   await expect(card).not.toHaveClass(/card-owned/);
   await card.locator('.toggle-shiny').click();
   await expect(card).toHaveClass(/card-owned/);
+});
+
+test('Legends: Z-A availability is filterable', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Legends: Z-A', exact: true }).click();
+  await page.getByLabel('Search').fill('floette');
+  await expect(page.locator('.card[data-key="floette-eternal"]')).toBeAttached();
 });
 
 test('multiple game chips filter with OR semantics', async ({ page }) => {

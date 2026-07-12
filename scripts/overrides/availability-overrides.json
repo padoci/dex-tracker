@@ -16,6 +16,14 @@
     "shellos-east": { "add": ["pla"] },
     "gastrodon-east": { "add": ["pla"] },
     "ursaluna-bloodmoon": { "remove": ["pla"] },
+    "floette-eternal": { "add": ["za"], "remove": ["go"] },
+    "zygarde-10": { "add": ["za"] },
+    "pumpkaboo-small": { "add": ["za"] },
+    "pumpkaboo-large": { "add": ["za"] },
+    "pumpkaboo-super": { "add": ["za"] },
+    "gourgeist-small": { "add": ["za"] },
+    "gourgeist-large": { "add": ["za"] },
+    "gourgeist-super": { "add": ["za"] },
     "meltan": { "add": ["go", "lgpe"], "remove": ["sv", "swsh"] },
     "melmetal": { "add": ["go", "lgpe"], "remove": ["sv", "swsh"] }
   }
