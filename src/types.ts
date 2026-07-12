@@ -25,15 +25,6 @@ export type DlcPack =
   | 'Indigo Disk'
   | 'Mega Dimension';
 
-/** Which game each DLC pack belongs to, for labelling. */
-export const DLC_GAME: Record<DlcPack, GameId> = {
-  'Isle of Armor': 'swsh',
-  'Crown Tundra': 'swsh',
-  'Teal Mask': 'sv',
-  'Indigo Disk': 'sv',
-  'Mega Dimension': 'za',
-};
-
 /**
  * How much of the dex to track. Each scope is a superset of the previous one:
  * the classic 1025 species, plus regional formes, or every HOME forme.

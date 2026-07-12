@@ -1,4 +1,4 @@
-import { DEFAULT_FILTERS, type Filters } from '../hooks/useFilteredEntries';
+import { defaultFilters, type Filters } from '../hooks/useFilteredEntries';
 import { GAME_LABELS, SCOPE_LABELS, type GameId, type Scope } from '../types';
 
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -91,7 +91,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
         {!isDefault && (
           <button
             className="reset-filters"
-            onClick={() => set({ ...DEFAULT_FILTERS, dexType: filters.dexType, scope: filters.scope })}
+            onClick={() => set({ ...defaultFilters(), dexType: filters.dexType, scope: filters.scope })}
           >
             Reset filters
           </button>
