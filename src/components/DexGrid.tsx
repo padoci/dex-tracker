@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import type { DexEntry } from '../types';
+import type { DexEntry, DexType } from '../types';
 import { PokemonCard } from './PokemonCard';
 
-export function DexGrid({ entries }: { entries: DexEntry[] }) {
+export function DexGrid({ entries, dexType }: { entries: DexEntry[]; dexType: DexType }) {
   const byGeneration = useMemo(() => {
     const map = new Map<number, DexEntry[]>();
     for (const e of entries) {
@@ -26,7 +26,7 @@ export function DexGrid({ entries }: { entries: DexEntry[] }) {
           </h2>
           <div className="card-grid">
             {list.map((e) => (
-              <PokemonCard key={e.key} entry={e} />
+              <PokemonCard key={e.key} entry={e} dexType={dexType} />
             ))}
           </div>
         </section>

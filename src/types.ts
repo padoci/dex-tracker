@@ -1,8 +1,9 @@
-export type GameId = 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
+export type GameId = 'za' | 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
 export type DexType = 'living' | 'shiny';
 export type FormCategory = 'base' | 'regional' | 'form' | 'gender' | 'cosmetic';
 
 export const GAME_LABELS: Record<GameId, string> = {
+  za: 'Legends: Z-A',
   sv: 'Scarlet/Violet',
   swsh: 'Sword/Shield',
   bdsp: 'BDSP',
@@ -18,7 +19,7 @@ export const DEX_TYPE_LABELS: Record<DexType, string> = {
 
 export const FORM_CATEGORY_LABELS: Record<Exclude<FormCategory, 'base'>, string> = {
   regional: 'Regional',
-  form: 'Forms',
+  form: 'Alternate',
   gender: 'Gender',
   cosmetic: 'Cosmetic',
 };

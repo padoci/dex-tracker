@@ -13,7 +13,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-type GameId = 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
+type GameId = 'za' | 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
+
+const GAME_ORDER: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
 type FormCategory = 'base' | 'regional' | 'form' | 'gender' | 'cosmetic';
 
 interface DexEntry {
@@ -39,6 +41,7 @@ const formRules = readJson('form-rules.json') as {
   cosmeticKeys: string[];
 };
 const hisuiSpecies = new Set<number>(readJson('hisui-dex.json').species);
+const zaSpecies = new Set<number>(readJson('za-dex.json').species);
 const goUnreleased = new Set<number>(readJson('go-unreleased.json').species);
 const availabilityOverrides = readJson('availability-overrides.json').overrides as Record<
   string,
@@ -101,8 +104,10 @@ for (const s of g9.species.all()) {
     continue;
   }
 
+  const formCategory = categorize(key, s.forme);
   const isHisuian = s.forme === 'Hisui';
-  const isAlolan = s.forme === 'Alola';
+  // "pikachu-alola" is the Alola Cap event Pikachu, not the regional form.
+  const isAlolan = s.forme === 'Alola' && formCategory !== 'cosmetic';
   const isBase = !s.forme;
 
   const games = new Set<GameId>();
@@ -112,9 +117,16 @@ for (const s of g9.species.all()) {
   const in8 = g8.species.get(s.name);
   if (in8?.exists && !in8.isNonstandard) games.add('swsh');
   if (s.num <= 493 && s.gen <= 4) games.add('bdsp');
-  // A Hisui-dex species appears in PLA as its Hisuian form when it has one,
-  // otherwise as its base/alternate forms (other regions' forms removed below).
-  if (hisuiSpecies.has(s.num) && (isHisuian || !speciesWithHisuianForm.has(s.num))) games.add('pla');
+  // A Hisui-dex species is catchable in PLA as its Hisuian form when it has one,
+  // otherwise as its base form. Other formes (event caps, Therians, Rotom
+  // appliances, …) are NOT obtainable there — the ones that are (White-Striped
+  // Basculin, Origin trio, …) get explicit entries in availability-overrides.json.
+  if (hisuiSpecies.has(s.num) && (isHisuian || (isBase && !speciesWithHisuianForm.has(s.num)))) {
+    games.add('pla');
+  }
+  // Legends: Z-A rosters base formes (both genders); other formes obtainable
+  // there (Eternal Flower Floette, Zygarde 10%, …) come from overrides.
+  if (zaSpecies.has(s.num) && (isBase || formCategory === 'gender')) games.add('za');
   if (s.num <= KANTO_MAX && (isBase || isAlolan)) games.add('lgpe');
   if (!goUnreleased.has(s.num)) games.add('go');
 
@@ -150,9 +162,44 @@ for (const s of g9.species.all()) {
     formName: s.forme || null,
     generation: speciesGen(s.num),
     types: s.types.map((t) => t.toLowerCase()),
-    games: (['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'] as GameId[]).filter((g) => games.has(g)),
-    formCategory: categorize(key, s.forme),
+    games: GAME_ORDER.filter((g) => games.has(g)),
+    formCategory,
   });
+}
+
+// Purely-visual formes Showdown stores only in `cosmeticFormes` (Unown letters,
+// Sawsbuck seasons, Flabébé/Floette/Florges colours, Furfrou trims, Alcremie
+// Salted Cream). Some of these ALSO appear in species.all() (Deerling, Vivillon,
+// Minior, …) — those were already emitted above and are deduped here. All are
+// visible, persistent forms in HOME. They inherit availability from their base
+// forme, then apply their own overrides.
+{
+  const emitted = new Set(entries.map((e) => e.key));
+  const baseByNum = new Map(entries.filter((e) => !e.formName).map((e) => [e.speciesId, e]));
+  for (const s of g9.species.all()) {
+    if (s.num < 1 || s.num > MAX_SPECIES || s.forme || !s.cosmeticFormes?.length) continue;
+    const base = baseByNum.get(s.num);
+    if (!base) continue; // base species itself excluded
+    for (const cosmetic of s.cosmeticFormes) {
+      const forme = cosmetic.startsWith(`${s.baseSpecies}-`)
+        ? cosmetic.slice(s.baseSpecies.length + 1)
+        : cosmetic;
+      const cKey = entryKey(s.baseSpecies, forme);
+      if (emitted.has(cKey) || blockKeys.has(cKey)) continue;
+      emitted.add(cKey);
+      const games = new Set(base.games);
+      const ov = availabilityOverrides[cKey];
+      for (const g of ov?.add ?? []) games.add(g);
+      for (const g of ov?.remove ?? []) games.delete(g);
+      entries.push({
+        ...base,
+        key: cKey,
+        formName: forme,
+        games: GAME_ORDER.filter((g) => games.has(g)),
+        formCategory: 'cosmetic',
+      });
+    }
+  }
 }
 
 entries.sort((a, b) => a.speciesId - b.speciesId || (a.formName ? 1 : 0) - (b.formName ? 1 : 0) || a.key.localeCompare(b.key));
@@ -182,6 +229,27 @@ const expect = (key: string, check: (e: DexEntry) => boolean, desc: string) => {
 };
 
 expect('raichu-alola', (e) => e.generation === 1 && e.formCategory === 'regional' && !e.games.includes('bdsp') && !e.games.includes('pla') && e.games.includes('lgpe'), 'species-gen 1 regional, no bdsp/pla, lgpe yes');
+expect('pikachu-alola', (e) => e.formCategory === 'cosmetic' && !e.games.includes('lgpe') && !e.games.includes('pla'), 'Alola Cap is cosmetic, not in LGPE/PLA');
+expect('pikachu-original', (e) => !e.games.includes('pla'), 'event caps not catchable in PLA');
+expect('rotom-wash', (e) => !e.games.includes('pla') && e.games.includes('bdsp'), 'appliance formes not in PLA');
+expect('landorus-therian', (e) => !e.games.includes('pla') && e.games.includes('swsh'), 'Therian not in PLA (no Reveal Glass)');
+expect('basculin', (e) => !e.games.includes('pla'), 'Red-Striped not in PLA');
+expect('basculin-whitestriped', (e) => e.games.includes('pla'), 'White-Striped in PLA');
+expect('basculegion-f', (e) => e.games.includes('pla'), 'female Basculegion obtainable in PLA');
+expect('togekiss', (e) => e.games.includes('pla'), 'Togepi line is in the Hisui dex');
+expect('phione', (e) => e.games.includes('bdsp'), 'Phione breedable in BDSP like Manaphy');
+expect('unown-question', (e) => e.formCategory === 'cosmetic' && e.games.includes('pla') && e.games.includes('bdsp'), 'all 28 Unown in PLA/BDSP');
+expect('sawsbuck-winter', (e) => e.formCategory === 'cosmetic', 'Sawsbuck seasons included like Deerling');
+expect('flabebe-blue', (e) => e.formCategory === 'cosmetic', 'Flabébé colours included');
+expect('furfrou-star', (e) => e.formCategory === 'cosmetic', 'Furfrou trims included');
+expect('alcremie-saltedcream', (e) => e.formCategory === 'cosmetic', 'all Alcremie creams included');
+expect('chikorita', (e) => e.games.includes('za'), 'Z-A starter');
+expect('floette-eternal', (e) => e.formCategory === 'form' && e.games.includes('za') && !e.games.includes('go') && !e.games.includes('sv'), 'Eternal Flower obtainable in Z-A only');
+expect('zygarde-10', (e) => e.games.includes('za'), 'Zygarde 10% in Z-A');
+expect('meowstic-f', (e) => e.games.includes('za'), 'gender formes share Z-A availability');
+expect('gourgeist-super', (e) => e.games.includes('za'), 'Pumpkaboo/Gourgeist sizes in Z-A');
+expect('flabebe-blue', (e) => e.games.includes('za'), 'cosmetic formes inherit Z-A from base');
+expect('raichu-alola', (e) => !e.games.includes('za'), 'regional formes not in Z-A');
 expect('zoroark-hisui', (e) => e.games.includes('pla') && !e.games.includes('bdsp'), 'pla yes, bdsp no');
 expect('zoroark', (e) => !e.games.includes('pla') && e.games.includes('sv'), 'no pla, sv yes');
 expect('kingambit', (e) => e.games.includes('sv') && !e.games.includes('swsh'), 'sv only');

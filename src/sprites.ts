@@ -11,13 +11,14 @@ export function spriteUrl(key: string, shiny: boolean): string {
 
 /**
  * Serebii's Pokédex page for a species: lowercase name, accents stripped,
- * spaces removed, punctuation kept (mr.mime, farfetch'd, type:null).
+ * spaces and apostrophes removed, other punctuation kept
+ * (mr.mime, farfetchd, type:null, ho-oh).
  */
 export function serebiiUrl(speciesName: string): string {
   const slug = speciesName
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
-    .replace(/ /g, '');
+    .replace(/[ ']/g, '');
   return `https://www.serebii.net/pokemon/${slug}/`;
 }

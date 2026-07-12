@@ -1,4 +1,4 @@
-import type { Filters } from '../hooks/useFilteredEntries';
+import { DEFAULT_FILTERS, type Filters } from '../hooks/useFilteredEntries';
 import {
   DEX_TYPE_LABELS,
   FORM_CATEGORY_LABELS,
@@ -13,7 +13,7 @@ const TYPES = [
   'normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground',
   'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
 ];
-const GAMES: GameId[] = ['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
+const GAMES: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
 const DEX_TYPES: DexType[] = ['living', 'shiny'];
 const FORM_CATEGORIES = Object.keys(FORM_CATEGORY_LABELS) as Exclude<FormCategory, 'base'>[];
 
@@ -22,6 +22,8 @@ interface Props {
   onChange: (filters: Filters) => void;
   resultCount: number;
 }
+
+const sameSet = <T,>(a: Set<T>, b: Set<T>) => a.size === b.size && [...a].every((v) => b.has(v));
 
 export function FilterBar({ filters, onChange, resultCount }: Props) {
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
@@ -32,6 +34,15 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
     else next.add(value);
     return next;
   };
+
+  // dexType is a view, not a filter — resetting keeps it.
+  const isDefault =
+    filters.search === '' &&
+    filters.status === 'all' &&
+    filters.generations.size === 0 &&
+    filters.types.size === 0 &&
+    filters.games.size === 0 &&
+    sameSet(filters.formCategories, DEFAULT_FILTERS.formCategories);
 
   return (
     <div className="filter-bar">
@@ -64,6 +75,14 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           <option value="missing">Missing</option>
         </select>
         <span className="result-count">{resultCount} shown</span>
+        {!isDefault && (
+          <button
+            className="reset-filters"
+            onClick={() => set({ ...DEFAULT_FILTERS, dexType: filters.dexType })}
+          >
+            Reset filters
+          </button>
+        )}
       </div>
       <div className="filter-row chips" aria-label="Obtainable in games">
         <span className="chip-row-label">Games:</span>
@@ -71,6 +90,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           <button
             key={g}
             className={`chip ${filters.games.has(g) ? 'chip-on' : ''}`}
+            aria-pressed={filters.games.has(g)}
             onClick={() => set({ games: toggleInSet(filters.games, g) })}
           >
             {GAME_LABELS[g]}
@@ -81,6 +101,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           <button
             key={c}
             className={`chip ${filters.formCategories.has(c) ? 'chip-on' : ''}`}
+            aria-pressed={filters.formCategories.has(c)}
             onClick={() => set({ formCategories: toggleInSet(filters.formCategories, c) })}
           >
             {FORM_CATEGORY_LABELS[c]}
@@ -92,6 +113,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           <button
             key={gen}
             className={`chip ${filters.generations.has(gen) ? 'chip-on' : ''}`}
+            aria-pressed={filters.generations.has(gen)}
             onClick={() => set({ generations: toggleInSet(filters.generations, gen) })}
           >
             Gen {gen}
@@ -103,6 +125,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           <button
             key={t}
             className={`chip type-${t} ${filters.types.has(t) ? 'chip-on' : ''}`}
+            aria-pressed={filters.types.has(t)}
             onClick={() => set({ types: toggleInSet(filters.types, t) })}
           >
             {t}

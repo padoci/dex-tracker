@@ -39,10 +39,13 @@ export function useFilteredEntries(
 ): DexEntry[] {
   return useMemo(() => {
     const search = filters.search.trim().toLowerCase();
+    // "25", "#25" and "0025" all mean National Dex number 25.
+    const numericSearch = /^#?\d+$/.test(search) ? String(Number(search.replace('#', ''))) : null;
     return inEnabledCategories(entries, filters).filter((e) => {
       if (search) {
         const label = `${e.name} ${e.formName ?? ''}`.toLowerCase();
-        if (!label.includes(search) && String(e.speciesId) !== search) return false;
+        const matchesNumber = numericSearch !== null && String(e.speciesId) === numericSearch;
+        if (!label.includes(search) && !matchesNumber) return false;
       }
       if (filters.generations.size > 0 && !filters.generations.has(e.generation)) return false;
       if (filters.types.size > 0 && !e.types.some((t) => filters.types.has(t))) return false;
