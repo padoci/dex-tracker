@@ -15,7 +15,7 @@ Alcremie creams — Alcremie sweet decorations are not tracked separately).
 - 🔗 Click a Pokémon to open its Serebii page
 - 🔎 Filter by generation, type, completion status (per dex type), obtainable game, DLC gating, and name/number search
 - 🎮 Game availability chips per entry (Legends: Z-A, Scarlet/Violet, Sword/Shield, BDSP, Legends: Arceus, Let's Go, GO) for planning catching sessions
-- 🧩 **DLC markers** — a game chip is flagged `DLC` when the species is obtainable in that game *only* through a paid expansion (SwSh: Isle of Armor / Crown Tundra; SV: Teal Mask / Indigo Disk; Legends: Z-A: Mega Dimension), with the pack named on hover; a "DLC only" filter isolates them
+- 🧩 **DLC markers** — a game chip gets a small accent `+` (e.g. `SV⁺`) when the species is obtainable in that game *only* through a paid expansion (SwSh: Isle of Armor / Crown Tundra; SV: Teal Mask / Indigo Disk; Legends: Z-A: Mega Dimension), with the pack named on hover; a three-way DLC filter (**Any / No DLC / DLC only**, scoped to any selected games) covers both "what needs the DLC" and "what I can still get without it"
 - 📊 Progress bars overall and per generation
 - 💾 Progress lives in your browser's localStorage, with JSON export/import backup
 - 🚫 No backend, no account — deployable as plain static files (GitHub Pages workflow included)

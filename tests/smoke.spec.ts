@@ -14,6 +14,7 @@ test('loads the dex grid with default form categories', async ({ page }) => {
 
 test('regional forms group beside their species generation', async ({ page }) => {
   await page.goto('/');
+  await page.locator('.filter-more > summary').click(); // reveal the Generation & type filters
   await page.getByRole('button', { name: 'Gen 1', exact: true }).click();
   await expect(page.locator('.card[data-key="raichu-alola"]')).toBeAttached();
 });
@@ -92,6 +93,15 @@ test('DLC-gated availability is marked and filterable', async ({ page }) => {
   await page.getByRole('button', { name: 'DLC only', exact: true }).click();
   await expect(page.locator('.card[data-key="tauros"]')).toBeAttached();
   await expect(page.locator('.card[data-key="lechonk"]')).toHaveCount(0);
+
+  // "No DLC" scoped to Scarlet/Violet: base-Paldea Lechonk stays, but Bulbasaur
+  // (obtainable in SV only via the Indigo Disk DLC) drops out.
+  await page.getByRole('button', { name: 'Scarlet/Violet', exact: true }).click();
+  await page.getByRole('button', { name: 'No DLC', exact: true }).click();
+  await page.getByLabel('Search').fill('lechonk');
+  await expect(page.locator('.card[data-key="lechonk"]')).toBeAttached();
+  await page.getByLabel('Search').fill('bulbasaur');
+  await expect(page.locator('.card[data-key="bulbasaur"]')).toHaveCount(0);
 });
 
 test('multiple game chips filter with OR semantics', async ({ page }) => {
