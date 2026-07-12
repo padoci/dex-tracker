@@ -188,6 +188,25 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+/* Shiny view toggle sits inline with the scope/status selects. */
+.shiny-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card-bg);
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.shiny-toggle input {
+  accent-color: #d97706;
+  cursor: pointer;
+}
+
 .chip {
   padding: 3px 10px;
   border: 1px solid var(--border);

@@ -1,33 +1,35 @@
 import { expect, test } from '@playwright/test';
 
-// 1025 base + 57 regional + 30 form + 4 gender (cosmetic hidden by default)
-const DEFAULT_VISIBLE = 1116;
-// + 119 cosmetic (Vivillon patterns, all 28 Unown, Flabébé colours, Furfrou trims, …)
-const WITH_COSMETIC = 1235;
+// Dex scopes: base species / + regional formes / all HOME formes.
+const LIVING = 1025;
+const REGIONAL = 1082;
+const ALL_FORMS = 1235;
 
-test('loads the dex grid with default form categories', async ({ page }) => {
+test('loads the dex grid in the default Living Dex scope', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'HOME Dex Tracker' })).toBeVisible();
-  await expect(page.locator('.result-count')).toContainText(`${DEFAULT_VISIBLE} shown`);
+  await expect(page.locator('.result-count')).toContainText(`${LIVING} shown`);
   await expect(page.locator('.gen-section h2').first()).toContainText('Generation 1');
+});
+
+test('the dex scope grows the roster from species to all formes', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.result-count')).toContainText(`${LIVING} shown`);
+  await page.getByLabel('Dex scope').selectOption('regional');
+  await expect(page.locator('.result-count')).toContainText(`${REGIONAL} shown`);
+  await page.getByLabel('Dex scope').selectOption('forms');
+  await expect(page.locator('.result-count')).toContainText(`${ALL_FORMS} shown`);
+  // Cosmetic formes (all Vivillon patterns) appear only in the All Forms scope.
+  await page.getByLabel('Search').fill('vivillon');
+  expect(await page.locator('.card').count()).toBeGreaterThan(15);
 });
 
 test('regional forms group beside their species generation', async ({ page }) => {
   await page.goto('/');
+  await page.getByLabel('Dex scope').selectOption('regional');
   await page.locator('.filter-more > summary').click(); // reveal the Generation & type filters
   await page.getByRole('button', { name: 'Gen 1', exact: true }).click();
   await expect(page.locator('.card[data-key="raichu-alola"]')).toBeAttached();
-});
-
-test('cosmetic forms are hidden by default and shown via the filter chip', async ({ page }) => {
-  await page.goto('/');
-  await page.getByLabel('Search').fill('vivillon');
-  await expect(page.locator('.card')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Cosmetic', exact: true }).click();
-  const count = await page.locator('.card').count();
-  expect(count).toBeGreaterThan(15); // all Vivillon patterns
-  await page.getByLabel('Search').fill('');
-  await expect(page.locator('.result-count')).toContainText(`${WITH_COSMETIC} shown`);
 });
 
 test('search narrows the grid', async ({ page }) => {
@@ -49,16 +51,16 @@ test('toggling living persists across reload and updates stats', async ({ page }
   const toggle = page.locator('.card .toggle-living');
   await toggle.click();
   await expect(toggle).toHaveClass(/toggle-on/);
-  await expect(page.locator('.progress').first()).toContainText(`1/${DEFAULT_VISIBLE}`);
+  await expect(page.locator('.progress').first()).toContainText(`1/${LIVING}`);
 
   await page.reload();
   await page.getByLabel('Search').fill('bulbasaur');
   await expect(page.locator('.card .toggle-living')).toHaveClass(/toggle-on/);
 });
 
-test('shiny dex view highlights shiny completion', async ({ page }) => {
+test('shiny view highlights shiny completion', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Dex type').selectOption('shiny');
+  await page.getByRole('checkbox', { name: 'Shiny' }).check();
   await page.getByLabel('Search').fill('charmander');
   const card = page.locator('.card[data-key="charmander"]');
   await expect(card).toHaveClass(/card-shiny-view/);
@@ -67,8 +69,21 @@ test('shiny dex view highlights shiny completion', async ({ page }) => {
   await expect(card).toHaveClass(/card-owned/);
 });
 
+test('a fully-owned Pokémon shows its shiny sprite in every view', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Search').fill('bulbasaur');
+  const img = page.locator('.card[data-key="bulbasaur"] .card-sprite img');
+  // Living view, not owned → normal sprite.
+  await expect(img).toHaveAttribute('src', /\/home\/bulbasaur\.png$/);
+  await page.locator('.card[data-key="bulbasaur"] .toggle-living').click();
+  await page.locator('.card[data-key="bulbasaur"] .toggle-shiny').click();
+  // Both owned → shiny sprite even though we're in the Living view.
+  await expect(img).toHaveAttribute('src', /\/home-shiny\/bulbasaur\.png$/);
+});
+
 test('Legends: Z-A availability is filterable', async ({ page }) => {
   await page.goto('/');
+  await page.getByLabel('Dex scope').selectOption('forms');
   await page.getByRole('button', { name: 'Legends: Z-A', exact: true }).click();
   await page.getByLabel('Search').fill('floette');
   await expect(page.locator('.card[data-key="floette-eternal"]')).toBeAttached();
@@ -76,6 +91,7 @@ test('Legends: Z-A availability is filterable', async ({ page }) => {
 
 test('DLC-gated availability is marked and filterable', async ({ page }) => {
   await page.goto('/');
+
   // Kantonian Tauros is obtainable in SwSh only via the Isle of Armor DLC.
   await page.getByLabel('Search').fill('tauros');
   const swshChip = page.locator('.card[data-key="tauros"] .game-swsh');

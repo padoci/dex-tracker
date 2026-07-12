@@ -1,12 +1,5 @@
 import { DEFAULT_FILTERS, type Filters } from '../hooks/useFilteredEntries';
-import {
-  DEX_TYPE_LABELS,
-  FORM_CATEGORY_LABELS,
-  GAME_LABELS,
-  type DexType,
-  type FormCategory,
-  type GameId,
-} from '../types';
+import { GAME_LABELS, SCOPE_LABELS, type GameId, type Scope } from '../types';
 
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const TYPES = [
@@ -14,8 +7,7 @@ const TYPES = [
   'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
 ];
 const GAMES: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
-const DEX_TYPES: DexType[] = ['living', 'shiny'];
-const FORM_CATEGORIES = Object.keys(FORM_CATEGORY_LABELS) as Exclude<FormCategory, 'base'>[];
+const SCOPES: Scope[] = ['living', 'regional', 'forms'];
 const DLC_OPTIONS: { value: Filters['dlc']; label: string; title: string }[] = [
   { value: 'all', label: 'Any', title: 'No DLC filter' },
   {
@@ -36,8 +28,6 @@ interface Props {
   resultCount: number;
 }
 
-const sameSet = <T,>(a: Set<T>, b: Set<T>) => a.size === b.size && [...a].every((v) => b.has(v));
-
 export function FilterBar({ filters, onChange, resultCount }: Props) {
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch });
 
@@ -48,15 +38,14 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
     return next;
   };
 
-  // dexType is a view, not a filter — resetting keeps it.
+  // Scope and shiny are views, not filters — resetting keeps them.
   const isDefault =
     filters.search === '' &&
     filters.status === 'all' &&
     filters.generations.size === 0 &&
     filters.types.size === 0 &&
     filters.games.size === 0 &&
-    filters.dlc === 'all' &&
-    sameSet(filters.formCategories, DEFAULT_FILTERS.formCategories);
+    filters.dlc === 'all';
 
   const taxonomyActive = filters.generations.size + filters.types.size;
 
@@ -71,16 +60,24 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           aria-label="Search"
         />
         <select
-          value={filters.dexType}
-          onChange={(e) => set({ dexType: e.target.value as DexType })}
-          aria-label="Dex type"
+          value={filters.scope}
+          onChange={(e) => set({ scope: e.target.value as Scope })}
+          aria-label="Dex scope"
         >
-          {DEX_TYPES.map((d) => (
-            <option key={d} value={d}>
-              {DEX_TYPE_LABELS[d]} Dex
+          {SCOPES.map((s) => (
+            <option key={s} value={s}>
+              {SCOPE_LABELS[s]}
             </option>
           ))}
         </select>
+        <label className="shiny-toggle" title="Track and preview the shiny version of this dex">
+          <input
+            type="checkbox"
+            checked={filters.dexType === 'shiny'}
+            onChange={(e) => set({ dexType: e.target.checked ? 'shiny' : 'living' })}
+          />
+          Shiny
+        </label>
         <select
           value={filters.status}
           onChange={(e) => set({ status: e.target.value as Filters['status'] })}
@@ -94,7 +91,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
         {!isDefault && (
           <button
             className="reset-filters"
-            onClick={() => set({ ...DEFAULT_FILTERS, dexType: filters.dexType })}
+            onClick={() => set({ ...DEFAULT_FILTERS, dexType: filters.dexType, scope: filters.scope })}
           >
             Reset filters
           </button>
@@ -126,17 +123,6 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
             </button>
           ))}
         </span>
-        <span className="chip-row-label">Forms:</span>
-        {FORM_CATEGORIES.map((c) => (
-          <button
-            key={c}
-            className={`chip ${filters.formCategories.has(c) ? 'chip-on' : ''}`}
-            aria-pressed={filters.formCategories.has(c)}
-            onClick={() => set({ formCategories: toggleInSet(filters.formCategories, c) })}
-          >
-            {FORM_CATEGORY_LABELS[c]}
-          </button>
-        ))}
       </div>
       <details className="filter-more">
         <summary>

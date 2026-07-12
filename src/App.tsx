@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import pokedex from './data/pokedex.json';
 import {
   DEFAULT_FILTERS,
-  inEnabledCategories,
+  inScope,
   useFilteredEntries,
   type Filters,
 } from './hooks/useFilteredEntries';
@@ -23,7 +23,7 @@ export default function App() {
   const validKeys = useMemo(() => new Set(allEntries.map((e) => e.key)), []);
 
   const filtered = useFilteredEntries(allEntries, filters, progress);
-  const statsEntries = useMemo(() => inEnabledCategories(allEntries, filters), [filters]);
+  const statsEntries = useMemo(() => inScope(allEntries, filters.scope), [filters.scope]);
   const stats = useStats(statsEntries, progress);
 
   return (
