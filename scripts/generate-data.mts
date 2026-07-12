@@ -17,6 +17,12 @@ type GameId = 'za' | 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
 
 const GAME_ORDER: GameId[] = ['za', 'sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
 type FormCategory = 'base' | 'regional' | 'form' | 'gender' | 'cosmetic';
+type DlcPack =
+  | 'Isle of Armor'
+  | 'Crown Tundra'
+  | 'Teal Mask'
+  | 'Indigo Disk'
+  | 'Mega Dimension';
 
 interface DexEntry {
   key: string;
@@ -26,6 +32,7 @@ interface DexEntry {
   generation: number;
   types: string[];
   games: GameId[];
+  dlc?: Partial<Record<GameId, DlcPack>>;
   formCategory: FormCategory;
 }
 
@@ -47,6 +54,27 @@ const availabilityOverrides = readJson('availability-overrides.json').overrides 
   string,
   { add?: GameId[]; remove?: GameId[] }
 >;
+// Per-entry DLC availability: game id -> DLC pack that is the only in-game source.
+const dlcAvailability = readJson('dlc-availability.json').overrides as Record<
+  string,
+  Partial<Record<GameId, DlcPack>>
+>;
+
+/**
+ * Records the DLC packs for an entry and guarantees each DLC game is present in
+ * `games` (a Mega Dimension–only species has no other route to its `za` flag).
+ * Returns the `dlc` map to attach, or undefined when nothing applies.
+ */
+const applyDlc = (key: string, games: Set<GameId>): DexEntry['dlc'] => {
+  const marks = dlcAvailability[key];
+  if (!marks) return undefined;
+  const dlc: Partial<Record<GameId, DlcPack>> = {};
+  for (const [game, pack] of Object.entries(marks) as [GameId, DlcPack][]) {
+    games.add(game);
+    dlc[game] = pack;
+  }
+  return dlc;
+};
 
 const MAX_SPECIES = 1025;
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -155,6 +183,8 @@ for (const s of g9.species.all()) {
   for (const g of ov?.add ?? []) games.add(g);
   for (const g of ov?.remove ?? []) games.delete(g);
 
+  const dlc = applyDlc(key, games);
+
   entries.push({
     key,
     speciesId: s.num,
@@ -163,6 +193,7 @@ for (const s of g9.species.all()) {
     generation: speciesGen(s.num),
     types: s.types.map((t) => t.toLowerCase()),
     games: GAME_ORDER.filter((g) => games.has(g)),
+    ...(dlc ? { dlc } : {}),
     formCategory,
   });
 }
@@ -196,9 +227,32 @@ for (const s of g9.species.all()) {
         key: cKey,
         formName: forme,
         games: GAME_ORDER.filter((g) => games.has(g)),
+        dlc: undefined, // set uniformly for all cosmetics in the post-pass below
         formCategory: 'cosmetic',
       });
     }
+  }
+}
+
+// Cosmetic formes are the same Pokémon as their base species, so they share its
+// Z-A availability and DLC gating — but Showdown-native cosmetics (Gourgeist
+// sizes, Minior colours, event-Cap Pikachus, …) were emitted in the main loop
+// with their own game set and never picked those up. Propagate from the base
+// forme here so every cosmetic is consistent. Event-Cap Pikachus are the lone
+// exception: the organizer confirms they are not in the Z-A Pokédex.
+{
+  const baseByNum = new Map(entries.filter((e) => !e.formName).map((e) => [e.speciesId, e]));
+  const isEventCapPikachu = (e: DexEntry) => e.speciesId === 25 && e.formCategory === 'cosmetic';
+  for (const e of entries) {
+    if (e.formCategory !== 'cosmetic') continue;
+    const base = baseByNum.get(e.speciesId);
+    if (!base) continue;
+    const games = new Set(e.games);
+    if (base.games.includes('za') && !isEventCapPikachu(e)) games.add('za');
+    const dlc: Partial<Record<GameId, DlcPack>> = { ...base.dlc };
+    for (const g of Object.keys(dlc) as GameId[]) if (!games.has(g)) delete dlc[g];
+    e.games = GAME_ORDER.filter((g) => games.has(g));
+    e.dlc = Object.keys(dlc).length ? dlc : undefined;
   }
 }
 
@@ -249,7 +303,7 @@ expect('zygarde-10', (e) => e.games.includes('za'), 'Zygarde 10% in Z-A');
 expect('meowstic-f', (e) => e.games.includes('za'), 'gender formes share Z-A availability');
 expect('gourgeist-super', (e) => e.games.includes('za'), 'Pumpkaboo/Gourgeist sizes in Z-A');
 expect('flabebe-blue', (e) => e.games.includes('za'), 'cosmetic formes inherit Z-A from base');
-expect('raichu-alola', (e) => !e.games.includes('za'), 'regional formes not in Z-A');
+expect('raichu-alola', (e) => e.games.includes('za') && !e.dlc?.za, 'Alolan Raichu is in the base Lumiose dex');
 expect('zoroark-hisui', (e) => e.games.includes('pla') && !e.games.includes('bdsp'), 'pla yes, bdsp no');
 expect('zoroark', (e) => !e.games.includes('pla') && e.games.includes('sv'), 'no pla, sv yes');
 expect('kingambit', (e) => e.games.includes('sv') && !e.games.includes('swsh'), 'sv only');
@@ -265,6 +319,34 @@ for (const gone of ['shaymin-sky', 'ogerpon-wellspring', 'kyurem-black', 'pichu-
   if (byKey.has(gone)) fail(`${gone} should be excluded (cannot exist in HOME)`);
 }
 
+// ---- DLC availability (from Austin John Plays' Home Living Dex Organizer 1.4) ----
+// Every DLC mark must reference a game the entry is actually obtainable in.
+for (const e of entries) {
+  for (const g of Object.keys(e.dlc ?? {}) as GameId[]) {
+    if (!e.games.includes(g)) fail(`${e.key}: dlc[${g}] not in games ${JSON.stringify(e.games)}`);
+  }
+}
+const dlcPack = (e: DexEntry | undefined, g: GameId) => e?.dlc?.[g];
+expect('bulbasaur', (e) => dlcPack(e, 'sv') === 'Indigo Disk', 'Bulbasaur SV only via Indigo Disk');
+expect('charmander', (e) => dlcPack(e, 'sv') === 'Indigo Disk' && !e.dlc?.swsh, 'Charmander SV via Indigo Disk, base SwSh');
+expect('tauros', (e) => dlcPack(e, 'swsh') === 'Isle of Armor', 'Kantonian Tauros SwSh only via Isle of Armor');
+expect('dratini', (e) => dlcPack(e, 'swsh') === 'Crown Tundra', 'Dratini SwSh only via Crown Tundra');
+expect('ekans', (e) => dlcPack(e, 'sv') === 'Teal Mask', 'Ekans SV only via Teal Mask');
+expect('porygon', (e) => dlcPack(e, 'swsh') === 'Isle of Armor' && dlcPack(e, 'sv') === 'Indigo Disk' && dlcPack(e, 'za') === 'Mega Dimension', 'Porygon gated in all three DLC dexes');
+expect('treecko', (e) => e.games.includes('za') && dlcPack(e, 'za') === 'Mega Dimension', 'Hoenn starters are Z-A Mega Dimension DLC');
+expect('annihilape', (e) => e.games.includes('za') && dlcPack(e, 'za') === 'Mega Dimension', 'Annihilape is Z-A Mega Dimension DLC');
+expect('ursaluna-bloodmoon', (e) => dlcPack(e, 'sv') === 'Teal Mask', 'Bloodmoon Ursaluna is Teal Mask DLC');
+expect('basculin-whitestriped', (e) => dlcPack(e, 'sv') === 'Teal Mask', 'White-Striped Basculin SV via Teal Mask');
+expect('meowstic', (e) => e.games.includes('za') && !e.dlc?.za && dlcPack(e, 'sv') === 'Indigo Disk', 'Meowstic: base Z-A, Indigo Disk SV');
+expect('gimmighoul-roaming', (e) => e.formCategory === 'cosmetic' && dlcPack(e, 'za') === 'Mega Dimension', 'cosmetic formes inherit DLC marks from base');
+expect('indeedee-f', (e) => e.games.includes('za') && dlcPack(e, 'za') === 'Mega Dimension', 'gender formes inherit Mega Dimension DLC');
+// Z-A roster reconciliation: these are absent from the organizer's PLZA dex.
+for (const gone of ['caterpie', 'metapod', 'butterfree', 'magnemite', 'magneton', 'magnezone', 'mewtwo']) {
+  expect(gone, (e) => !e.games.includes('za'), 'not in the Z-A Pokédex per the organizer');
+}
+expect('xerneas', (e) => e.games.includes('za') && !e.dlc?.za, 'Xerneas is in the base Lumiose dex');
+expect('yveltal', (e) => e.games.includes('za') && !e.dlc?.za, 'Yveltal is in the base Lumiose dex');
+
 const zeroGames = entries.filter((e) => e.games.length === 0);
 const catCount: Record<string, number> = {};
 for (const e of entries) catCount[e.formCategory] = (catCount[e.formCategory] ?? 0) + 1;
@@ -272,6 +354,11 @@ console.log(`Entries: ${entries.length}`);
 console.log(`By category: ${JSON.stringify(catCount)}`);
 console.log(`'form' entries: ${entries.filter((e) => e.formCategory === 'form').map((e) => e.key).join(', ')}`);
 console.log(`Species covered: ${speciesSeen.size}/${MAX_SPECIES}`);
+const zaCount = entries.filter((e) => e.games.includes('za')).length;
+const dlcByGame: Record<string, number> = {};
+for (const e of entries) for (const g of Object.keys(e.dlc ?? {})) dlcByGame[g] = (dlcByGame[g] ?? 0) + 1;
+console.log(`Legends: Z-A entries: ${zaCount}`);
+console.log(`DLC-gated chips by game: ${JSON.stringify(dlcByGame)} (${entries.filter((e) => e.dlc).length} entries)`);
 console.log(`Skipped (requiredItem heuristic): ${skipped.length}`);
 if (skipped.length) console.log('  ' + skipped.join('\n  '));
 console.log(`Entries with zero games (review manually): ${zeroGames.length}`);

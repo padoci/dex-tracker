@@ -1,0 +1,1743 @@
+{
+  "comment": "Per-entry DLC availability, derived from Austin John Plays' Home Living Dex Organizer 1.4 (PLZA). Keyed by entry key; each value maps a game id to the paid DLC/expansion whose Pokedex is the ONLY in-game way to obtain the species there. generate-data.mts adds the game to the entry (if absent) and records it in `dlc`. Cosmetic formes inherit their base species' DLC marks. Packs: SwSh = Isle of Armor / Crown Tundra; SV = Teal Mask / Indigo Disk; Legends: Z-A = Mega Dimension.",
+  "overrides": {
+    "bulbasaur": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "ivysaur": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "venusaur": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "charmander": {
+      "sv": "Indigo Disk"
+    },
+    "charmeleon": {
+      "sv": "Indigo Disk"
+    },
+    "charizard": {
+      "sv": "Indigo Disk"
+    },
+    "squirtle": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "wartortle": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "blastoise": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "ekans": {
+      "sv": "Teal Mask"
+    },
+    "arbok": {
+      "sv": "Teal Mask"
+    },
+    "sandshrew": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "sandshrew-alola": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "sandslash": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "sandslash-alola": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "nidoranf": {
+      "swsh": "Crown Tundra"
+    },
+    "nidorina": {
+      "swsh": "Crown Tundra"
+    },
+    "nidoqueen": {
+      "swsh": "Crown Tundra"
+    },
+    "nidoranm": {
+      "swsh": "Crown Tundra"
+    },
+    "nidorino": {
+      "swsh": "Crown Tundra"
+    },
+    "nidoking": {
+      "swsh": "Crown Tundra"
+    },
+    "clefairy": {
+      "sv": "Teal Mask"
+    },
+    "clefable": {
+      "sv": "Teal Mask"
+    },
+    "vulpix": {
+      "sv": "Teal Mask"
+    },
+    "vulpix-alola": {
+      "sv": "Indigo Disk"
+    },
+    "ninetales": {
+      "sv": "Teal Mask"
+    },
+    "ninetales-alola": {
+      "sv": "Indigo Disk"
+    },
+    "jigglypuff": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "wigglytuff": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "zubat": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "golbat": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "oddish": {
+      "sv": "Indigo Disk"
+    },
+    "gloom": {
+      "sv": "Indigo Disk"
+    },
+    "vileplume": {
+      "sv": "Indigo Disk"
+    },
+    "diglett-alola": {
+      "sv": "Indigo Disk"
+    },
+    "dugtrio-alola": {
+      "sv": "Indigo Disk"
+    },
+    "meowth": {
+      "za": "Mega Dimension"
+    },
+    "meowth-alola": {
+      "za": "Mega Dimension"
+    },
+    "meowth-galar": {
+      "za": "Mega Dimension"
+    },
+    "persian": {
+      "za": "Mega Dimension"
+    },
+    "persian-alola": {
+      "za": "Mega Dimension"
+    },
+    "psyduck": {
+      "swsh": "Isle of Armor"
+    },
+    "golduck": {
+      "swsh": "Isle of Armor"
+    },
+    "mankey": {
+      "za": "Mega Dimension"
+    },
+    "primeape": {
+      "za": "Mega Dimension"
+    },
+    "poliwag": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "poliwhirl": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "poliwrath": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "abra": {
+      "swsh": "Isle of Armor"
+    },
+    "kadabra": {
+      "swsh": "Isle of Armor"
+    },
+    "alakazam": {
+      "swsh": "Isle of Armor"
+    },
+    "bellsprout": {
+      "sv": "Teal Mask"
+    },
+    "weepinbell": {
+      "sv": "Teal Mask"
+    },
+    "victreebel": {
+      "sv": "Teal Mask"
+    },
+    "tentacool": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "tentacruel": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "geodude": {
+      "sv": "Teal Mask"
+    },
+    "geodude-alola": {
+      "sv": "Indigo Disk"
+    },
+    "graveler": {
+      "sv": "Teal Mask"
+    },
+    "graveler-alola": {
+      "sv": "Indigo Disk"
+    },
+    "golem": {
+      "sv": "Teal Mask"
+    },
+    "golem-alola": {
+      "sv": "Indigo Disk"
+    },
+    "slowpoke": {
+      "swsh": "Isle of Armor"
+    },
+    "slowpoke-galar": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "slowbro": {
+      "swsh": "Isle of Armor"
+    },
+    "slowbro-galar": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "magnemite": {
+      "swsh": "Isle of Armor"
+    },
+    "magneton": {
+      "swsh": "Isle of Armor"
+    },
+    "farfetchd": {
+      "za": "Mega Dimension"
+    },
+    "farfetchd-galar": {
+      "za": "Mega Dimension"
+    },
+    "doduo": {
+      "sv": "Indigo Disk"
+    },
+    "dodrio": {
+      "sv": "Indigo Disk"
+    },
+    "seel": {
+      "sv": "Indigo Disk"
+    },
+    "dewgong": {
+      "sv": "Indigo Disk"
+    },
+    "grimer-alola": {
+      "sv": "Indigo Disk"
+    },
+    "muk-alola": {
+      "sv": "Indigo Disk"
+    },
+    "exeggcute": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "exeggutor": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "exeggutor-alola": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "cubone": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "marowak": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "marowak-alola": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "hitmonlee": {
+      "sv": "Indigo Disk"
+    },
+    "hitmonchan": {
+      "sv": "Indigo Disk"
+    },
+    "lickitung": {
+      "swsh": "Isle of Armor"
+    },
+    "koffing": {
+      "sv": "Teal Mask"
+    },
+    "weezing": {
+      "sv": "Teal Mask"
+    },
+    "weezing-galar": {
+      "sv": "Teal Mask"
+    },
+    "rhyhorn": {
+      "sv": "Indigo Disk"
+    },
+    "rhydon": {
+      "sv": "Indigo Disk"
+    },
+    "chansey": {
+      "swsh": "Isle of Armor"
+    },
+    "tangela": {
+      "swsh": "Isle of Armor"
+    },
+    "kangaskhan": {
+      "swsh": "Isle of Armor"
+    },
+    "horsea": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "seadra": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "staryu": {
+      "swsh": "Isle of Armor"
+    },
+    "starmie": {
+      "swsh": "Isle of Armor"
+    },
+    "mrmime": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "mrmime-galar": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "scyther": {
+      "swsh": "Isle of Armor"
+    },
+    "jynx": {
+      "swsh": "Crown Tundra"
+    },
+    "electabuzz": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "magmar": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "pinsir": {
+      "swsh": "Isle of Armor"
+    },
+    "tauros": {
+      "swsh": "Isle of Armor"
+    },
+    "lapras": {
+      "sv": "Indigo Disk"
+    },
+    "porygon": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "omanyte": {
+      "swsh": "Crown Tundra"
+    },
+    "omastar": {
+      "swsh": "Crown Tundra"
+    },
+    "kabuto": {
+      "swsh": "Crown Tundra"
+    },
+    "kabutops": {
+      "swsh": "Crown Tundra"
+    },
+    "aerodactyl": {
+      "swsh": "Crown Tundra"
+    },
+    "snorlax": {
+      "sv": "Teal Mask"
+    },
+    "articuno": {
+      "swsh": "Crown Tundra"
+    },
+    "articuno-galar": {
+      "swsh": "Crown Tundra"
+    },
+    "zapdos": {
+      "swsh": "Crown Tundra"
+    },
+    "zapdos-galar": {
+      "swsh": "Crown Tundra"
+    },
+    "moltres": {
+      "swsh": "Crown Tundra"
+    },
+    "moltres-galar": {
+      "swsh": "Crown Tundra"
+    },
+    "dratini": {
+      "swsh": "Crown Tundra"
+    },
+    "dragonair": {
+      "swsh": "Crown Tundra"
+    },
+    "dragonite": {
+      "swsh": "Crown Tundra"
+    },
+    "chikorita": {
+      "sv": "Indigo Disk"
+    },
+    "bayleef": {
+      "sv": "Indigo Disk"
+    },
+    "meganium": {
+      "sv": "Indigo Disk"
+    },
+    "cyndaquil": {
+      "sv": "Indigo Disk"
+    },
+    "quilava": {
+      "sv": "Indigo Disk"
+    },
+    "typhlosion": {
+      "sv": "Indigo Disk"
+    },
+    "typhlosion-hisui": {
+      "sv": "Indigo Disk"
+    },
+    "totodile": {
+      "sv": "Indigo Disk"
+    },
+    "croconaw": {
+      "sv": "Indigo Disk"
+    },
+    "feraligatr": {
+      "sv": "Indigo Disk"
+    },
+    "sentret": {
+      "sv": "Teal Mask"
+    },
+    "furret": {
+      "sv": "Teal Mask"
+    },
+    "hoothoot": {
+      "sv": "Teal Mask"
+    },
+    "noctowl": {
+      "sv": "Teal Mask"
+    },
+    "spinarak": {
+      "sv": "Teal Mask"
+    },
+    "ariados": {
+      "sv": "Teal Mask"
+    },
+    "crobat": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "chinchou": {
+      "sv": "Indigo Disk"
+    },
+    "lanturn": {
+      "sv": "Indigo Disk"
+    },
+    "cleffa": {
+      "sv": "Teal Mask"
+    },
+    "igglybuff": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "bellossom": {
+      "sv": "Indigo Disk"
+    },
+    "marill": {
+      "swsh": "Isle of Armor"
+    },
+    "azumarill": {
+      "swsh": "Isle of Armor"
+    },
+    "politoed": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "aipom": {
+      "sv": "Teal Mask"
+    },
+    "yanma": {
+      "sv": "Teal Mask"
+    },
+    "quagsire": {
+      "sv": "Teal Mask"
+    },
+    "slowking": {
+      "swsh": "Isle of Armor"
+    },
+    "slowking-galar": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "dunsparce": {
+      "swsh": "Isle of Armor"
+    },
+    "gligar": {
+      "sv": "Teal Mask"
+    },
+    "snubbull": {
+      "sv": "Indigo Disk"
+    },
+    "granbull": {
+      "sv": "Indigo Disk"
+    },
+    "qwilfish": {
+      "za": "Mega Dimension"
+    },
+    "qwilfish-hisui": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "scizor": {
+      "swsh": "Isle of Armor"
+    },
+    "heracross": {
+      "swsh": "Isle of Armor"
+    },
+    "slugma": {
+      "sv": "Teal Mask"
+    },
+    "magcargo": {
+      "sv": "Teal Mask"
+    },
+    "swinub": {
+      "sv": "Teal Mask"
+    },
+    "piloswine": {
+      "sv": "Teal Mask"
+    },
+    "skarmory": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "kingdra": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "porygon2": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "smeargle": {
+      "sv": "Indigo Disk"
+    },
+    "tyrogue": {
+      "sv": "Indigo Disk"
+    },
+    "hitmontop": {
+      "sv": "Indigo Disk"
+    },
+    "smoochum": {
+      "swsh": "Crown Tundra"
+    },
+    "elekid": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "magby": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "miltank": {
+      "swsh": "Isle of Armor"
+    },
+    "blissey": {
+      "swsh": "Isle of Armor"
+    },
+    "treecko": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "grovyle": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "sceptile": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "torchic": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "combusken": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "blaziken": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "mudkip": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "marshtomp": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "swampert": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "poochyena": {
+      "sv": "Teal Mask"
+    },
+    "mightyena": {
+      "sv": "Teal Mask"
+    },
+    "lotad": {
+      "sv": "Teal Mask"
+    },
+    "lombre": {
+      "sv": "Teal Mask"
+    },
+    "ludicolo": {
+      "sv": "Teal Mask"
+    },
+    "seedot": {
+      "sv": "Teal Mask"
+    },
+    "nuzleaf": {
+      "sv": "Teal Mask"
+    },
+    "shiftry": {
+      "sv": "Teal Mask"
+    },
+    "whismur": {
+      "swsh": "Isle of Armor"
+    },
+    "loudred": {
+      "swsh": "Isle of Armor"
+    },
+    "exploud": {
+      "swsh": "Isle of Armor"
+    },
+    "azurill": {
+      "swsh": "Isle of Armor"
+    },
+    "nosepass": {
+      "sv": "Teal Mask"
+    },
+    "aron": {
+      "swsh": "Crown Tundra"
+    },
+    "lairon": {
+      "swsh": "Crown Tundra"
+    },
+    "aggron": {
+      "swsh": "Crown Tundra"
+    },
+    "plusle": {
+      "sv": "Indigo Disk"
+    },
+    "minun": {
+      "sv": "Indigo Disk"
+    },
+    "volbeat": {
+      "sv": "Teal Mask"
+    },
+    "illumise": {
+      "sv": "Teal Mask"
+    },
+    "gulpin": {
+      "za": "Mega Dimension"
+    },
+    "swalot": {
+      "za": "Mega Dimension"
+    },
+    "carvanha": {
+      "swsh": "Isle of Armor"
+    },
+    "sharpedo": {
+      "swsh": "Isle of Armor"
+    },
+    "spoink": {
+      "za": "Mega Dimension"
+    },
+    "grumpig": {
+      "za": "Mega Dimension"
+    },
+    "trapinch": {
+      "sv": "Indigo Disk"
+    },
+    "vibrava": {
+      "sv": "Indigo Disk"
+    },
+    "flygon": {
+      "sv": "Indigo Disk"
+    },
+    "swablu": {
+      "swsh": "Crown Tundra"
+    },
+    "altaria": {
+      "swsh": "Crown Tundra"
+    },
+    "zangoose": {
+      "za": "Mega Dimension"
+    },
+    "seviper": {
+      "za": "Mega Dimension"
+    },
+    "corphish": {
+      "sv": "Teal Mask"
+    },
+    "crawdaunt": {
+      "sv": "Teal Mask"
+    },
+    "lileep": {
+      "swsh": "Crown Tundra"
+    },
+    "cradily": {
+      "swsh": "Crown Tundra"
+    },
+    "anorith": {
+      "swsh": "Crown Tundra"
+    },
+    "armaldo": {
+      "swsh": "Crown Tundra"
+    },
+    "feebas": {
+      "sv": "Teal Mask",
+      "za": "Mega Dimension"
+    },
+    "milotic": {
+      "sv": "Teal Mask",
+      "za": "Mega Dimension"
+    },
+    "kecleon": {
+      "za": "Mega Dimension"
+    },
+    "duskull": {
+      "sv": "Teal Mask"
+    },
+    "dusclops": {
+      "sv": "Teal Mask"
+    },
+    "chimecho": {
+      "sv": "Teal Mask",
+      "za": "Mega Dimension"
+    },
+    "absol": {
+      "swsh": "Crown Tundra"
+    },
+    "spheal": {
+      "swsh": "Crown Tundra"
+    },
+    "sealeo": {
+      "swsh": "Crown Tundra"
+    },
+    "walrein": {
+      "swsh": "Crown Tundra"
+    },
+    "relicanth": {
+      "swsh": "Crown Tundra"
+    },
+    "bagon": {
+      "swsh": "Crown Tundra"
+    },
+    "shelgon": {
+      "swsh": "Crown Tundra"
+    },
+    "salamence": {
+      "swsh": "Crown Tundra"
+    },
+    "beldum": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "metang": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "metagross": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "regirock": {
+      "swsh": "Crown Tundra"
+    },
+    "regice": {
+      "swsh": "Crown Tundra"
+    },
+    "registeel": {
+      "swsh": "Crown Tundra"
+    },
+    "latias": {
+      "za": "Mega Dimension"
+    },
+    "latios": {
+      "za": "Mega Dimension"
+    },
+    "kyogre": {
+      "za": "Mega Dimension"
+    },
+    "groudon": {
+      "za": "Mega Dimension"
+    },
+    "rayquaza": {
+      "za": "Mega Dimension"
+    },
+    "turtwig": {
+      "sv": "Indigo Disk"
+    },
+    "grotle": {
+      "sv": "Indigo Disk"
+    },
+    "torterra": {
+      "sv": "Indigo Disk"
+    },
+    "chimchar": {
+      "sv": "Indigo Disk"
+    },
+    "monferno": {
+      "sv": "Indigo Disk"
+    },
+    "infernape": {
+      "sv": "Indigo Disk"
+    },
+    "piplup": {
+      "sv": "Indigo Disk"
+    },
+    "prinplup": {
+      "sv": "Indigo Disk"
+    },
+    "empoleon": {
+      "sv": "Indigo Disk"
+    },
+    "starly": {
+      "za": "Mega Dimension"
+    },
+    "staravia": {
+      "za": "Mega Dimension"
+    },
+    "staraptor": {
+      "za": "Mega Dimension"
+    },
+    "shinx": {
+      "swsh": "Isle of Armor"
+    },
+    "luxio": {
+      "swsh": "Isle of Armor"
+    },
+    "luxray": {
+      "swsh": "Isle of Armor"
+    },
+    "cranidos": {
+      "sv": "Indigo Disk"
+    },
+    "rampardos": {
+      "sv": "Indigo Disk"
+    },
+    "shieldon": {
+      "sv": "Indigo Disk"
+    },
+    "bastiodon": {
+      "sv": "Indigo Disk"
+    },
+    "ambipom": {
+      "sv": "Teal Mask"
+    },
+    "buneary": {
+      "swsh": "Isle of Armor"
+    },
+    "lopunny": {
+      "swsh": "Isle of Armor"
+    },
+    "chingling": {
+      "sv": "Teal Mask",
+      "za": "Mega Dimension"
+    },
+    "mimejr": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "happiny": {
+      "swsh": "Isle of Armor"
+    },
+    "spiritomb": {
+      "swsh": "Crown Tundra"
+    },
+    "gible": {
+      "swsh": "Crown Tundra"
+    },
+    "gabite": {
+      "swsh": "Crown Tundra"
+    },
+    "garchomp": {
+      "swsh": "Crown Tundra"
+    },
+    "munchlax": {
+      "sv": "Teal Mask"
+    },
+    "magnezone": {
+      "swsh": "Isle of Armor"
+    },
+    "lickilicky": {
+      "swsh": "Isle of Armor"
+    },
+    "rhyperior": {
+      "sv": "Indigo Disk"
+    },
+    "tangrowth": {
+      "swsh": "Isle of Armor"
+    },
+    "electivire": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "magmortar": {
+      "swsh": "Crown Tundra",
+      "sv": "Indigo Disk"
+    },
+    "yanmega": {
+      "sv": "Teal Mask"
+    },
+    "gliscor": {
+      "sv": "Teal Mask"
+    },
+    "mamoswine": {
+      "sv": "Teal Mask"
+    },
+    "porygonz": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "probopass": {
+      "sv": "Teal Mask"
+    },
+    "dusknoir": {
+      "sv": "Teal Mask"
+    },
+    "rotom": {
+      "za": "Mega Dimension"
+    },
+    "rotom-fan": {
+      "za": "Mega Dimension"
+    },
+    "rotom-frost": {
+      "za": "Mega Dimension"
+    },
+    "rotom-heat": {
+      "za": "Mega Dimension"
+    },
+    "rotom-mow": {
+      "za": "Mega Dimension"
+    },
+    "rotom-wash": {
+      "za": "Mega Dimension"
+    },
+    "heatran": {
+      "za": "Mega Dimension"
+    },
+    "darkrai": {
+      "za": "Mega Dimension"
+    },
+    "snivy": {
+      "sv": "Indigo Disk"
+    },
+    "servine": {
+      "sv": "Indigo Disk"
+    },
+    "serperior": {
+      "sv": "Indigo Disk"
+    },
+    "tepig": {
+      "sv": "Indigo Disk"
+    },
+    "pignite": {
+      "sv": "Indigo Disk"
+    },
+    "emboar": {
+      "sv": "Indigo Disk"
+    },
+    "oshawott": {
+      "sv": "Indigo Disk"
+    },
+    "dewott": {
+      "sv": "Indigo Disk"
+    },
+    "samurott": {
+      "sv": "Indigo Disk"
+    },
+    "samurott-hisui": {
+      "sv": "Indigo Disk"
+    },
+    "lillipup": {
+      "swsh": "Isle of Armor"
+    },
+    "herdier": {
+      "swsh": "Isle of Armor"
+    },
+    "stoutland": {
+      "swsh": "Isle of Armor"
+    },
+    "purrloin": {
+      "za": "Mega Dimension"
+    },
+    "liepard": {
+      "za": "Mega Dimension"
+    },
+    "munna": {
+      "za": "Mega Dimension"
+    },
+    "musharna": {
+      "za": "Mega Dimension"
+    },
+    "blitzle": {
+      "sv": "Indigo Disk"
+    },
+    "zebstrika": {
+      "sv": "Indigo Disk"
+    },
+    "drilbur": {
+      "sv": "Indigo Disk"
+    },
+    "excadrill": {
+      "sv": "Indigo Disk"
+    },
+    "audino": {
+      "swsh": "Crown Tundra"
+    },
+    "timburr": {
+      "sv": "Teal Mask"
+    },
+    "gurdurr": {
+      "sv": "Teal Mask"
+    },
+    "conkeldurr": {
+      "sv": "Teal Mask"
+    },
+    "throh": {
+      "za": "Mega Dimension"
+    },
+    "sawk": {
+      "za": "Mega Dimension"
+    },
+    "sewaddle": {
+      "sv": "Teal Mask"
+    },
+    "swadloon": {
+      "sv": "Teal Mask"
+    },
+    "leavanny": {
+      "sv": "Teal Mask"
+    },
+    "venipede": {
+      "swsh": "Isle of Armor"
+    },
+    "whirlipede": {
+      "swsh": "Isle of Armor"
+    },
+    "scolipede": {
+      "swsh": "Isle of Armor"
+    },
+    "cottonee": {
+      "sv": "Indigo Disk"
+    },
+    "whimsicott": {
+      "sv": "Indigo Disk"
+    },
+    "petilil": {
+      "swsh": "Isle of Armor"
+    },
+    "lilligant": {
+      "swsh": "Isle of Armor"
+    },
+    "basculin-whitestriped": {
+      "sv": "Teal Mask"
+    },
+    "sandile": {
+      "swsh": "Isle of Armor"
+    },
+    "krokorok": {
+      "swsh": "Isle of Armor"
+    },
+    "krookodile": {
+      "swsh": "Isle of Armor"
+    },
+    "scraggy": {
+      "sv": "Indigo Disk"
+    },
+    "scrafty": {
+      "sv": "Indigo Disk"
+    },
+    "yamask": {
+      "za": "Mega Dimension"
+    },
+    "yamask-galar": {
+      "za": "Mega Dimension"
+    },
+    "cofagrigus": {
+      "za": "Mega Dimension"
+    },
+    "tirtouga": {
+      "swsh": "Crown Tundra"
+    },
+    "carracosta": {
+      "swsh": "Crown Tundra"
+    },
+    "archen": {
+      "swsh": "Crown Tundra"
+    },
+    "archeops": {
+      "swsh": "Crown Tundra"
+    },
+    "zorua": {
+      "swsh": "Isle of Armor"
+    },
+    "zoroark": {
+      "swsh": "Isle of Armor"
+    },
+    "minccino": {
+      "sv": "Indigo Disk"
+    },
+    "cinccino": {
+      "sv": "Indigo Disk"
+    },
+    "solosis": {
+      "sv": "Indigo Disk"
+    },
+    "duosion": {
+      "sv": "Indigo Disk"
+    },
+    "reuniclus": {
+      "sv": "Indigo Disk"
+    },
+    "ducklett": {
+      "sv": "Teal Mask"
+    },
+    "swanna": {
+      "sv": "Teal Mask"
+    },
+    "emolga": {
+      "swsh": "Isle of Armor"
+    },
+    "foongus": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "amoonguss": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "joltik": {
+      "sv": "Indigo Disk"
+    },
+    "galvantula": {
+      "sv": "Indigo Disk"
+    },
+    "litwick": {
+      "sv": "Teal Mask"
+    },
+    "lampent": {
+      "sv": "Teal Mask"
+    },
+    "chandelure": {
+      "sv": "Teal Mask"
+    },
+    "cryogonal": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "mienfoo": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "mienshao": {
+      "swsh": "Isle of Armor",
+      "sv": "Teal Mask"
+    },
+    "druddigon": {
+      "swsh": "Isle of Armor"
+    },
+    "golett": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "golurk": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "bouffalant": {
+      "swsh": "Isle of Armor"
+    },
+    "vullaby": {
+      "sv": "Teal Mask"
+    },
+    "mandibuzz": {
+      "sv": "Teal Mask"
+    },
+    "larvesta": {
+      "swsh": "Isle of Armor"
+    },
+    "volcarona": {
+      "swsh": "Isle of Armor"
+    },
+    "cobalion": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "terrakion": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "virizion": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "keldeo": {
+      "za": "Mega Dimension"
+    },
+    "keldeo-resolute": {
+      "za": "Mega Dimension"
+    },
+    "meloetta": {
+      "za": "Mega Dimension"
+    },
+    "genesect": {
+      "za": "Mega Dimension"
+    },
+    "chespin": {
+      "sv": "Indigo Disk"
+    },
+    "quilladin": {
+      "sv": "Indigo Disk"
+    },
+    "chesnaught": {
+      "sv": "Indigo Disk"
+    },
+    "fennekin": {
+      "sv": "Indigo Disk"
+    },
+    "braixen": {
+      "sv": "Indigo Disk"
+    },
+    "delphox": {
+      "sv": "Indigo Disk"
+    },
+    "froakie": {
+      "sv": "Indigo Disk"
+    },
+    "frogadier": {
+      "sv": "Indigo Disk"
+    },
+    "greninja": {
+      "sv": "Indigo Disk"
+    },
+    "fletchling": {
+      "swsh": "Isle of Armor"
+    },
+    "fletchinder": {
+      "swsh": "Isle of Armor"
+    },
+    "talonflame": {
+      "swsh": "Isle of Armor"
+    },
+    "espurr": {
+      "sv": "Indigo Disk"
+    },
+    "meowstic": {
+      "sv": "Indigo Disk"
+    },
+    "meowstic-f": {
+      "sv": "Indigo Disk"
+    },
+    "inkay": {
+      "sv": "Indigo Disk"
+    },
+    "malamar": {
+      "sv": "Indigo Disk"
+    },
+    "skrelp": {
+      "swsh": "Isle of Armor"
+    },
+    "dragalge": {
+      "swsh": "Isle of Armor"
+    },
+    "clauncher": {
+      "swsh": "Isle of Armor"
+    },
+    "clawitzer": {
+      "swsh": "Isle of Armor"
+    },
+    "tyrunt": {
+      "swsh": "Crown Tundra"
+    },
+    "tyrantrum": {
+      "swsh": "Crown Tundra"
+    },
+    "amaura": {
+      "swsh": "Crown Tundra"
+    },
+    "aurorus": {
+      "swsh": "Crown Tundra"
+    },
+    "dedenne": {
+      "swsh": "Isle of Armor"
+    },
+    "carbink": {
+      "swsh": "Crown Tundra",
+      "sv": "Teal Mask"
+    },
+    "klefki": {
+      "swsh": "Isle of Armor"
+    },
+    "phantump": {
+      "sv": "Teal Mask"
+    },
+    "trevenant": {
+      "sv": "Teal Mask"
+    },
+    "hoopa": {
+      "za": "Mega Dimension"
+    },
+    "volcanion": {
+      "za": "Mega Dimension"
+    },
+    "rowlet": {
+      "sv": "Indigo Disk"
+    },
+    "dartrix": {
+      "sv": "Indigo Disk"
+    },
+    "decidueye": {
+      "sv": "Indigo Disk"
+    },
+    "decidueye-hisui": {
+      "sv": "Indigo Disk"
+    },
+    "litten": {
+      "sv": "Indigo Disk"
+    },
+    "torracat": {
+      "sv": "Indigo Disk"
+    },
+    "incineroar": {
+      "sv": "Indigo Disk"
+    },
+    "popplio": {
+      "sv": "Indigo Disk"
+    },
+    "brionne": {
+      "sv": "Indigo Disk"
+    },
+    "primarina": {
+      "sv": "Indigo Disk"
+    },
+    "pikipek": {
+      "sv": "Indigo Disk"
+    },
+    "trumbeak": {
+      "sv": "Indigo Disk"
+    },
+    "toucannon": {
+      "sv": "Indigo Disk"
+    },
+    "grubbin": {
+      "sv": "Teal Mask"
+    },
+    "charjabug": {
+      "sv": "Teal Mask"
+    },
+    "vikavolt": {
+      "sv": "Teal Mask"
+    },
+    "crabrawler": {
+      "za": "Mega Dimension"
+    },
+    "crabominable": {
+      "za": "Mega Dimension"
+    },
+    "cutiefly": {
+      "sv": "Teal Mask"
+    },
+    "ribombee": {
+      "sv": "Teal Mask"
+    },
+    "rockruff": {
+      "swsh": "Isle of Armor"
+    },
+    "lycanroc": {
+      "swsh": "Isle of Armor"
+    },
+    "lycanroc-dusk": {
+      "swsh": "Isle of Armor"
+    },
+    "lycanroc-midnight": {
+      "swsh": "Isle of Armor"
+    },
+    "dewpider": {
+      "sv": "Indigo Disk"
+    },
+    "araquanid": {
+      "sv": "Indigo Disk"
+    },
+    "fomantis": {
+      "swsh": "Isle of Armor"
+    },
+    "lurantis": {
+      "swsh": "Isle of Armor"
+    },
+    "comfey": {
+      "swsh": "Isle of Armor",
+      "sv": "Indigo Disk"
+    },
+    "wimpod": {
+      "za": "Mega Dimension"
+    },
+    "golisopod": {
+      "za": "Mega Dimension"
+    },
+    "sandygast": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "palossand": {
+      "swsh": "Isle of Armor",
+      "za": "Mega Dimension"
+    },
+    "minior": {
+      "sv": "Indigo Disk"
+    },
+    "mimikyu": {
+      "za": "Mega Dimension"
+    },
+    "jangmoo": {
+      "sv": "Teal Mask"
+    },
+    "hakamoo": {
+      "sv": "Teal Mask"
+    },
+    "kommoo": {
+      "sv": "Teal Mask"
+    },
+    "magearna": {
+      "za": "Mega Dimension"
+    },
+    "marshadow": {
+      "za": "Mega Dimension"
+    },
+    "zeraora": {
+      "za": "Mega Dimension"
+    },
+    "meltan": {
+      "za": "Mega Dimension"
+    },
+    "melmetal": {
+      "za": "Mega Dimension"
+    },
+    "grookey": {
+      "sv": "Indigo Disk"
+    },
+    "thwackey": {
+      "sv": "Indigo Disk"
+    },
+    "rillaboom": {
+      "sv": "Indigo Disk"
+    },
+    "scorbunny": {
+      "sv": "Indigo Disk"
+    },
+    "raboot": {
+      "sv": "Indigo Disk"
+    },
+    "cinderace": {
+      "sv": "Indigo Disk"
+    },
+    "sobble": {
+      "sv": "Indigo Disk"
+    },
+    "drizzile": {
+      "sv": "Indigo Disk"
+    },
+    "inteleon": {
+      "sv": "Indigo Disk"
+    },
+    "rookidee": {
+      "za": "Mega Dimension"
+    },
+    "corvisquire": {
+      "za": "Mega Dimension"
+    },
+    "corviknight": {
+      "za": "Mega Dimension"
+    },
+    "nickit": {
+      "za": "Mega Dimension"
+    },
+    "thievul": {
+      "za": "Mega Dimension"
+    },
+    "cramorant": {
+      "sv": "Teal Mask"
+    },
+    "toxel": {
+      "za": "Mega Dimension"
+    },
+    "toxtricity": {
+      "za": "Mega Dimension"
+    },
+    "toxtricity-lowkey": {
+      "za": "Mega Dimension"
+    },
+    "clobbopus": {
+      "za": "Mega Dimension"
+    },
+    "grapploct": {
+      "za": "Mega Dimension"
+    },
+    "perrserker": {
+      "za": "Mega Dimension"
+    },
+    "sirfetchd": {
+      "za": "Mega Dimension"
+    },
+    "mrrime": {
+      "swsh": "Crown Tundra",
+      "za": "Mega Dimension"
+    },
+    "runerigus": {
+      "za": "Mega Dimension"
+    },
+    "milcery": {
+      "sv": "Indigo Disk"
+    },
+    "alcremie": {
+      "sv": "Indigo Disk"
+    },
+    "indeedee": {
+      "za": "Mega Dimension"
+    },
+    "indeedee-f": {
+      "za": "Mega Dimension"
+    },
+    "morpeko": {
+      "sv": "Teal Mask",
+      "za": "Mega Dimension"
+    },
+    "duraludon": {
+      "sv": "Indigo Disk"
+    },
+    "kubfu": {
+      "swsh": "Isle of Armor"
+    },
+    "urshifu": {
+      "swsh": "Isle of Armor"
+    },
+    "urshifu-rapidstrike": {
+      "swsh": "Isle of Armor"
+    },
+    "zarude": {
+      "swsh": "Isle of Armor"
+    },
+    "regieleki": {
+      "swsh": "Crown Tundra"
+    },
+    "regidrago": {
+      "swsh": "Crown Tundra"
+    },
+    "glastrier": {
+      "swsh": "Crown Tundra"
+    },
+    "spectrier": {
+      "swsh": "Crown Tundra"
+    },
+    "calyrex": {
+      "swsh": "Crown Tundra"
+    },
+    "kleavor": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "ursaluna": {
+      "sv": "Teal Mask"
+    },
+    "ursaluna-bloodmoon": {
+      "sv": "Teal Mask"
+    },
+    "basculegion": {
+      "sv": "Teal Mask"
+    },
+    "basculegion-f": {
+      "sv": "Teal Mask"
+    },
+    "overqwil": {
+      "sv": "Indigo Disk",
+      "za": "Mega Dimension"
+    },
+    "fidough": {
+      "za": "Mega Dimension"
+    },
+    "dachsbun": {
+      "za": "Mega Dimension"
+    },
+    "squawkabilly": {
+      "za": "Mega Dimension"
+    },
+    "nacli": {
+      "za": "Mega Dimension"
+    },
+    "naclstack": {
+      "za": "Mega Dimension"
+    },
+    "garganacl": {
+      "za": "Mega Dimension"
+    },
+    "charcadet": {
+      "za": "Mega Dimension"
+    },
+    "armarouge": {
+      "za": "Mega Dimension"
+    },
+    "ceruledge": {
+      "za": "Mega Dimension"
+    },
+    "maschiff": {
+      "za": "Mega Dimension"
+    },
+    "mabosstiff": {
+      "za": "Mega Dimension"
+    },
+    "shroodle": {
+      "za": "Mega Dimension"
+    },
+    "grafaiai": {
+      "za": "Mega Dimension"
+    },
+    "capsakid": {
+      "za": "Mega Dimension"
+    },
+    "scovillain": {
+      "za": "Mega Dimension"
+    },
+    "tinkatink": {
+      "za": "Mega Dimension"
+    },
+    "tinkatuff": {
+      "za": "Mega Dimension"
+    },
+    "tinkaton": {
+      "za": "Mega Dimension"
+    },
+    "cyclizar": {
+      "za": "Mega Dimension"
+    },
+    "glimmet": {
+      "za": "Mega Dimension"
+    },
+    "glimmora": {
+      "za": "Mega Dimension"
+    },
+    "greavard": {
+      "za": "Mega Dimension"
+    },
+    "houndstone": {
+      "za": "Mega Dimension"
+    },
+    "flamigo": {
+      "za": "Mega Dimension"
+    },
+    "dondozo": {
+      "za": "Mega Dimension"
+    },
+    "tatsugiri": {
+      "za": "Mega Dimension"
+    },
+    "annihilape": {
+      "za": "Mega Dimension"
+    },
+    "frigibax": {
+      "za": "Mega Dimension"
+    },
+    "arctibax": {
+      "za": "Mega Dimension"
+    },
+    "baxcalibur": {
+      "za": "Mega Dimension"
+    },
+    "gimmighoul": {
+      "za": "Mega Dimension"
+    },
+    "gholdengo": {
+      "za": "Mega Dimension"
+    },
+    "walkingwake": {
+      "sv": "Indigo Disk"
+    },
+    "ironleaves": {
+      "sv": "Indigo Disk"
+    },
+    "dipplin": {
+      "sv": "Teal Mask"
+    },
+    "poltchageist": {
+      "sv": "Teal Mask"
+    },
+    "sinistcha": {
+      "sv": "Teal Mask"
+    },
+    "okidogi": {
+      "sv": "Teal Mask"
+    },
+    "munkidori": {
+      "sv": "Teal Mask"
+    },
+    "fezandipiti": {
+      "sv": "Teal Mask"
+    },
+    "ogerpon": {
+      "sv": "Teal Mask"
+    },
+    "archaludon": {
+      "sv": "Indigo Disk"
+    },
+    "hydrapple": {
+      "sv": "Indigo Disk"
+    },
+    "gougingfire": {
+      "sv": "Indigo Disk"
+    },
+    "ragingbolt": {
+      "sv": "Indigo Disk"
+    },
+    "ironboulder": {
+      "sv": "Indigo Disk"
+    },
+    "ironcrown": {
+      "sv": "Indigo Disk"
+    },
+    "terapagos": {
+      "sv": "Indigo Disk"
+    }
+  }
+}

@@ -78,11 +78,24 @@ export const PokemonCard = memo(function PokemonCard({
         ))}
       </div>
       <div className="card-games" title="Obtainable in (approximate)">
-        {entry.games.map((g) => (
-          <span key={g} className={`game-chip game-${g}`} title={GAME_LABELS[g]}>
-            {g.toUpperCase()}
-          </span>
-        ))}
+        {entry.games.map((g) => {
+          const pack = entry.dlc?.[g];
+          return (
+            <span
+              key={g}
+              className={`game-chip game-${g}${pack ? ' game-chip-dlc' : ''}`}
+              title={pack ? `${GAME_LABELS[g]} — ${pack} DLC only` : GAME_LABELS[g]}
+              aria-label={
+                pack
+                  ? `${GAME_LABELS[g]}, obtainable only via ${pack} DLC`
+                  : GAME_LABELS[g]
+              }
+            >
+              {g.toUpperCase()}
+              {pack && <sup className="dlc-mark">DLC</sup>}
+            </span>
+          );
+        })}
       </div>
     </div>
   );

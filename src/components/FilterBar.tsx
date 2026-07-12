@@ -42,6 +42,7 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
     filters.generations.size === 0 &&
     filters.types.size === 0 &&
     filters.games.size === 0 &&
+    !filters.dlcOnly &&
     sameSet(filters.formCategories, DEFAULT_FILTERS.formCategories);
 
   return (
@@ -96,6 +97,14 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
             {GAME_LABELS[g]}
           </button>
         ))}
+        <button
+          className={`chip chip-dlc ${filters.dlcOnly ? 'chip-on' : ''}`}
+          aria-pressed={filters.dlcOnly}
+          title="Show only Pokémon that require a paid DLC/expansion to obtain in-game (in a selected game, if any)"
+          onClick={() => set({ dlcOnly: !filters.dlcOnly })}
+        >
+          DLC only
+        </button>
         <span className="chip-row-label">Forms:</span>
         {FORM_CATEGORIES.map((c) => (
           <button
