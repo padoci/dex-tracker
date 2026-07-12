@@ -1,19 +1,25 @@
 # HOME Dex Tracker
 
-A static web app for tracking Pokémon HOME dex completion — **Living Dex** (one of every
-form) and **Shiny Dex** — across all 1025 species and every form that can exist in HOME
-(1235 entries: regionals, distinct forms, gender differences, and cosmetic variants
-including all 28 Unown, Vivillon patterns, Flabébé-line colours, Furfrou trims, and
-Alcremie creams — Alcremie sweet decorations are not tracked separately).
+A static web app for tracking Pokémon HOME **Living Dex** and **Shiny Dex** completion at
+three scopes — the classic 1025 species, plus regional formes (1082), or every form that
+can exist in HOME (1235 entries: regionals, distinct forms, the four notable gender
+differences, and cosmetic variants including all 28 Unown, Vivillon patterns, Flabébé-line
+colours, Furfrou trims, and Alcremie creams — Alcremie sweet decorations are not tracked
+separately).
 
 ## Features
 
 - ✅ Two independent toggles per Pokémon/form: living, shiny
-- 🧬 Form-category filter (Regional / Forms / Gender / Cosmetic) — cosmetic variants
-  (Vivillon patterns, Minior colours, …) are hidden by default; forms that cannot be
-  deposited in HOME (Shaymin-Sky, fusions, mask forms) are excluded entirely
+- 📐 **Dex scope** selector — track the classic **Living Dex (1025)** species, **Living +
+  Regional** (1082, adds Alolan/Galarian/Hisuian/Paldean formes), or **All Forms** (1235,
+  every HOME-depositable forme: distinct forms, the four notable gender differences, and
+  cosmetic variants including all 28 Unown, Vivillon patterns, Flabébé-line colours,
+  Furfrou trims, and Alcremie creams). Forms that cannot be deposited in HOME (Shaymin-Sky,
+  fusions, mask forms) are excluded entirely.
+- ✨ **Shiny toggle** — flip any scope to its shiny version; a Pokémon you own both living
+  *and* shiny always shows off its shiny sprite, in any view
 - 🔗 Click a Pokémon to open its Serebii page
-- 🔎 Filter by generation, type, completion status (per dex type), obtainable game, DLC gating, and name/number search
+- 🔎 Filter by generation, type, completion status, obtainable game, DLC gating, and name/number search
 - 🎮 Game availability chips per entry (Legends: Z-A, Scarlet/Violet, Sword/Shield, BDSP, Legends: Arceus, Let's Go, GO) for planning catching sessions
 - 🧩 **DLC markers** — a game chip gets a small accent `+` (e.g. `SV⁺`) when the species is obtainable in that game *only* through a paid expansion (SwSh: Isle of Armor / Crown Tundra; SV: Teal Mask / Indigo Disk; Legends: Z-A: Mega Dimension), with the pack named on hover; a three-way DLC filter (**Any / No DLC / DLC only**, scoped to any selected games) covers both "what needs the DLC" and "what I can still get without it"
 - 📊 Progress bars overall and per generation

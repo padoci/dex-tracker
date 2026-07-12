@@ -19,13 +19,14 @@ export const PokemonCard = memo(function PokemonCard({
   const toggle = useProgressStore((s) => s.toggle);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   // Browsing the Shiny dex shows shiny artwork; done-state follows the active dex.
-  const shinyView = dexType === 'shiny';
+  // A fully-owned Pokémon (living + shiny) always shows off its shiny, in any view.
   const done = flags?.[dexType] === true;
-  const src = spriteUrl(entry.key, shinyView);
+  const showShiny = dexType === 'shiny' || (flags?.living === true && flags?.shiny === true);
+  const src = spriteUrl(entry.key, showShiny);
 
   return (
     <div
-      className={`card ${done ? 'card-owned' : ''} ${shinyView ? 'card-shiny-view' : ''}`}
+      className={`card ${done ? 'card-owned' : ''} ${showShiny ? 'card-shiny-view' : ''}`}
       data-key={entry.key}
     >
       <a

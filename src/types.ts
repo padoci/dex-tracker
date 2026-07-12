@@ -34,11 +34,23 @@ export const DLC_GAME: Record<DlcPack, GameId> = {
   'Mega Dimension': 'za',
 };
 
-export const FORM_CATEGORY_LABELS: Record<Exclude<FormCategory, 'base'>, string> = {
-  regional: 'Regional',
-  form: 'Alternate',
-  gender: 'Gender',
-  cosmetic: 'Cosmetic',
+/**
+ * How much of the dex to track. Each scope is a superset of the previous one:
+ * the classic 1025 species, plus regional formes, or every HOME forme.
+ */
+export type Scope = 'living' | 'regional' | 'forms';
+
+export const SCOPE_LABELS: Record<Scope, string> = {
+  living: 'Living Dex (1025)',
+  regional: 'Living + Regional',
+  forms: 'All Forms',
+};
+
+/** Which form categories each scope includes. */
+export const SCOPE_CATEGORIES: Record<Scope, ReadonlySet<FormCategory>> = {
+  living: new Set(['base']),
+  regional: new Set(['base', 'regional']),
+  forms: new Set(['base', 'regional', 'form', 'gender', 'cosmetic']),
 };
 
 export interface DexEntry {

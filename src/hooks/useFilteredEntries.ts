@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { DexEntry, DexType, FormCategory, GameId, ProgressEntries } from '../types';
+import { SCOPE_CATEGORIES, type DexEntry, type DexType, type GameId, type ProgressEntries, type Scope } from '../types';
 
 export interface Filters {
   search: string;
@@ -13,8 +13,8 @@ export interface Filters {
    * 'only' = obtainable only through paid DLC.
    */
   dlc: 'all' | 'without' | 'only';
-  /** Which non-base form categories are shown (base species are always shown). */
-  formCategories: Set<Exclude<FormCategory, 'base'>>;
+  /** How much of the dex to track: base 1025, + regional formes, or all formes. */
+  scope: Scope;
   dexType: DexType;
   status: 'all' | 'caught' | 'missing';
 }
@@ -25,18 +25,15 @@ export const DEFAULT_FILTERS: Filters = {
   types: new Set(),
   games: new Set(),
   dlc: 'all',
-  formCategories: new Set(['regional', 'form', 'gender']),
+  scope: 'living',
   dexType: 'living',
   status: 'all',
 };
 
-/** Entries in the currently-enabled form categories (base always included). */
-export function inEnabledCategories(entries: DexEntry[], filters: Filters): DexEntry[] {
-  return entries.filter(
-    (e) =>
-      e.formCategory === 'base' ||
-      filters.formCategories.has(e.formCategory as Exclude<FormCategory, 'base'>)
-  );
+/** Entries included in the selected dex scope. */
+export function inScope(entries: DexEntry[], scope: Scope): DexEntry[] {
+  const categories = SCOPE_CATEGORIES[scope];
+  return entries.filter((e) => categories.has(e.formCategory));
 }
 
 export function useFilteredEntries(
@@ -48,7 +45,7 @@ export function useFilteredEntries(
     const search = filters.search.trim().toLowerCase();
     // "25", "#25" and "0025" all mean National Dex number 25.
     const numericSearch = /^#?\d+$/.test(search) ? String(Number(search.replace('#', ''))) : null;
-    return inEnabledCategories(entries, filters).filter((e) => {
+    return inScope(entries, filters.scope).filter((e) => {
       if (search) {
         const label = `${e.name} ${e.formName ?? ''}`.toLowerCase();
         const matchesNumber = numericSearch !== null && String(e.speciesId) === numericSearch;
