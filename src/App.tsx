@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'react';
 import pokedex from './data/pokedex.json';
-import { DEFAULT_FILTERS, useFilteredEntries, type Filters } from './hooks/useFilteredEntries';
+import {
+  DEFAULT_FILTERS,
+  inEnabledCategories,
+  useFilteredEntries,
+  type Filters,
+} from './hooks/useFilteredEntries';
 import { useStats } from './hooks/useStats';
 import { useProgressStore } from './store/progressStore';
 import type { Dataset, DexEntry } from './types';
@@ -18,7 +23,8 @@ export default function App() {
   const validKeys = useMemo(() => new Set(allEntries.map((e) => e.key)), []);
 
   const filtered = useFilteredEntries(allEntries, filters, progress);
-  const stats = useStats(allEntries, progress);
+  const statsEntries = useMemo(() => inEnabledCategories(allEntries, filters), [filters]);
+  const stats = useStats(statsEntries, progress);
 
   return (
     <div className="app">

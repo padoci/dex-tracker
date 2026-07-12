@@ -1,5 +1,12 @@
 import type { Filters } from '../hooks/useFilteredEntries';
-import { DEX_TYPE_LABELS, GAME_LABELS, type DexType, type GameId } from '../types';
+import {
+  DEX_TYPE_LABELS,
+  FORM_CATEGORY_LABELS,
+  GAME_LABELS,
+  type DexType,
+  type FormCategory,
+  type GameId,
+} from '../types';
 
 const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const TYPES = [
@@ -7,7 +14,8 @@ const TYPES = [
   'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy',
 ];
 const GAMES: GameId[] = ['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'];
-const DEX_TYPES: DexType[] = ['caught', 'living', 'shiny'];
+const DEX_TYPES: DexType[] = ['living', 'shiny'];
+const FORM_CATEGORIES = Object.keys(FORM_CATEGORY_LABELS) as Exclude<FormCategory, 'base'>[];
 
 interface Props {
   filters: Filters;
@@ -55,19 +63,29 @@ export function FilterBar({ filters, onChange, resultCount }: Props) {
           <option value="caught">Done</option>
           <option value="missing">Missing</option>
         </select>
-        <select
-          value={filters.game ?? ''}
-          onChange={(e) => set({ game: (e.target.value || null) as GameId | null })}
-          aria-label="Obtainable in game"
-        >
-          <option value="">Any game</option>
-          {GAMES.map((g) => (
-            <option key={g} value={g}>
-              {GAME_LABELS[g]}
-            </option>
-          ))}
-        </select>
         <span className="result-count">{resultCount} shown</span>
+      </div>
+      <div className="filter-row chips" aria-label="Obtainable in games">
+        <span className="chip-row-label">Games:</span>
+        {GAMES.map((g) => (
+          <button
+            key={g}
+            className={`chip ${filters.games.has(g) ? 'chip-on' : ''}`}
+            onClick={() => set({ games: toggleInSet(filters.games, g) })}
+          >
+            {GAME_LABELS[g]}
+          </button>
+        ))}
+        <span className="chip-row-label">Forms:</span>
+        {FORM_CATEGORIES.map((c) => (
+          <button
+            key={c}
+            className={`chip ${filters.formCategories.has(c) ? 'chip-on' : ''}`}
+            onClick={() => set({ formCategories: toggleInSet(filters.formCategories, c) })}
+          >
+            {FORM_CATEGORY_LABELS[c]}
+          </button>
+        ))}
       </div>
       <div className="filter-row chips">
         {GENERATIONS.map((gen) => (

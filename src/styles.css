@@ -211,8 +211,22 @@ body {
   gap: 2px;
 }
 
-.card-caught {
+.card-owned {
   background: var(--accent-soft);
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link:hover .card-name {
+  text-decoration: underline;
+}
+
+.chip-row-label {
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 .card-sprite {
@@ -279,12 +293,6 @@ body {
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1;
-}
-
-.toggle-on.toggle-caught {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
 }
 
 .toggle-on.toggle-living {

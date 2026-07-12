@@ -5,7 +5,7 @@ import { exportProgress, parseImport } from '../store/exportImport';
 import { useProgressStore } from '../store/progressStore';
 import { ProgressBar } from './ProgressBar';
 
-const DEX_TYPES: DexType[] = ['caught', 'living', 'shiny'];
+const DEX_TYPES: DexType[] = ['living', 'shiny'];
 
 export function Header({ stats, validKeys }: { stats: Stats; validKeys: Set<string> }) {
   const fileInput = useRef<HTMLInputElement>(null);

@@ -8,3 +8,16 @@ const BASE = 'https://play.pokemonshowdown.com/sprites';
 export function spriteUrl(key: string, shiny: boolean): string {
   return `${BASE}/${shiny ? 'home-shiny' : 'home'}/${key}.png`;
 }
+
+/**
+ * Serebii's Pokédex page for a species: lowercase name, accents stripped,
+ * spaces removed, punctuation kept (mr.mime, farfetch'd, type:null).
+ */
+export function serebiiUrl(speciesName: string): string {
+  const slug = speciesName
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/ /g, '');
+  return `https://www.serebii.net/pokemon/${slug}/`;
+}

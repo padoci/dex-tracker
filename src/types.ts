@@ -1,5 +1,6 @@
 export type GameId = 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
-export type DexType = 'caught' | 'living' | 'shiny';
+export type DexType = 'living' | 'shiny';
+export type FormCategory = 'base' | 'regional' | 'form' | 'gender' | 'cosmetic';
 
 export const GAME_LABELS: Record<GameId, string> = {
   sv: 'Scarlet/Violet',
@@ -11,9 +12,15 @@ export const GAME_LABELS: Record<GameId, string> = {
 };
 
 export const DEX_TYPE_LABELS: Record<DexType, string> = {
-  caught: 'Caught',
   living: 'Living',
   shiny: 'Shiny',
+};
+
+export const FORM_CATEGORY_LABELS: Record<Exclude<FormCategory, 'base'>, string> = {
+  regional: 'Regional',
+  form: 'Forms',
+  gender: 'Gender',
+  cosmetic: 'Cosmetic',
 };
 
 export interface DexEntry {
@@ -23,11 +30,12 @@ export interface DexEntry {
   speciesId: number;
   name: string;
   formName: string | null;
-  /** Generation the form was introduced in (Alolan forms = 7, Hisuian = 8, ...). */
+  /** Generation of the species (by National Dex number), so forms group beside their species. */
   generation: number;
   types: string[];
   /** Games this entry can be obtained in (approximate; see README). */
   games: GameId[];
+  formCategory: FormCategory;
 }
 
 export interface Dataset {

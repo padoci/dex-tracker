@@ -1,10 +1,31 @@
 import { expect, test } from '@playwright/test';
 
-test('loads the full dex grid with stats', async ({ page }) => {
+// 1025 base + 57 regional + 29 form + 4 gender (cosmetic hidden by default)
+const DEFAULT_VISIBLE = 1115;
+const WITH_COSMETIC = 1182;
+
+test('loads the dex grid with default form categories', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'HOME Dex Tracker' })).toBeVisible();
-  await expect(page.locator('.result-count')).toContainText('1178 shown');
+  await expect(page.locator('.result-count')).toContainText(`${DEFAULT_VISIBLE} shown`);
   await expect(page.locator('.gen-section h2').first()).toContainText('Generation 1');
+});
+
+test('regional forms group beside their species generation', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Gen 1', exact: true }).click();
+  await expect(page.locator('.card[data-key="raichu-alola"]')).toBeAttached();
+});
+
+test('cosmetic forms are hidden by default and shown via the filter chip', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Search').fill('vivillon');
+  await expect(page.locator('.card')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Cosmetic', exact: true }).click();
+  const count = await page.locator('.card').count();
+  expect(count).toBeGreaterThan(15); // all Vivillon patterns
+  await page.getByLabel('Search').fill('');
+  await expect(page.locator('.result-count')).toContainText(`${WITH_COSMETIC} shown`);
 });
 
 test('search narrows the grid', async ({ page }) => {
@@ -14,26 +35,37 @@ test('search narrows the grid', async ({ page }) => {
   await expect(page.locator('.card-name')).toHaveText('Pikachu');
 });
 
-test('toggling caught persists across reload and updates stats', async ({ page }) => {
+test('toggling living persists across reload and updates stats', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Search').fill('bulbasaur');
-  const toggle = page.locator('.card .toggle-caught');
+  const toggle = page.locator('.card .toggle-living');
   await toggle.click();
   await expect(toggle).toHaveClass(/toggle-on/);
-  await expect(page.locator('.progress').first()).toContainText('1/1025');
+  await expect(page.locator('.progress').first()).toContainText(`1/${DEFAULT_VISIBLE}`);
 
   await page.reload();
   await page.getByLabel('Search').fill('bulbasaur');
-  await expect(page.locator('.card .toggle-caught')).toHaveClass(/toggle-on/);
+  await expect(page.locator('.card .toggle-living')).toHaveClass(/toggle-on/);
 });
 
-test('filters combine: gen 1 + missing + game', async ({ page }) => {
+test('multiple game chips filter with OR semantics', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Gen 1', exact: true }).click();
-  await page.getByLabel('Obtainable in game').selectOption('lgpe');
-  const count = await page.locator('.card').count();
-  expect(count).toBeGreaterThan(150); // 151 Kanto + Alolan forms
-  expect(count).toBeLessThan(210);
+  await page.getByRole('button', { name: "Let's Go", exact: true }).click();
+  const lgpeOnly = await page.locator('.card').count();
+  expect(lgpeOnly).toBeGreaterThan(150);
+  expect(lgpeOnly).toBeLessThan(200);
+  await page.getByRole('button', { name: 'Legends: Arceus', exact: true }).click();
+  const lgpeOrPla = await page.locator('.card').count();
+  expect(lgpeOrPla).toBeGreaterThan(lgpeOnly);
+});
+
+test('card links to Serebii', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Search').fill('pikachu');
+  await expect(page.locator('.card .card-link')).toHaveAttribute(
+    'href',
+    'https://www.serebii.net/pokemon/pikachu/'
+  );
 });
 
 test('export produces a backup download', async ({ page }) => {

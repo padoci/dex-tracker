@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 type GameId = 'sv' | 'swsh' | 'bdsp' | 'pla' | 'lgpe' | 'go';
+type FormCategory = 'base' | 'regional' | 'form' | 'gender' | 'cosmetic';
 
 interface DexEntry {
   key: string;
@@ -23,6 +24,7 @@ interface DexEntry {
   generation: number;
   types: string[];
   games: GameId[];
+  formCategory: FormCategory;
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -32,6 +34,9 @@ const readJson = (file: string) => JSON.parse(readFileSync(join(overridesDir, fi
 const formRules = readJson('form-rules.json') as {
   blockKeys: string[];
   allowRequiredItemKeys: string[];
+  genderKeys: string[];
+  cosmeticPrefixes: string[];
+  cosmeticKeys: string[];
 };
 const hisuiSpecies = new Set<number>(readJson('hisui-dex.json').species);
 const goUnreleased = new Set<number>(readJson('go-unreleased.json').species);
@@ -52,8 +57,28 @@ const g8 = Dex.forGen(8);
 
 const blockKeys = new Set(formRules.blockKeys);
 const allowRequiredItem = new Set(formRules.allowRequiredItemKeys);
+const genderKeys = new Set(formRules.genderKeys);
+const cosmeticKeys = new Set(formRules.cosmeticKeys);
+
+const categorize = (key: string, forme: string): FormCategory => {
+  if (!forme) return 'base';
+  if (genderKeys.has(key)) return 'gender';
+  // Explicit cosmetic keys win over the regional prefix — "pikachu-alola" is the
+  // Alola Cap event Pikachu, not a regional form.
+  if (cosmeticKeys.has(key) || formRules.cosmeticPrefixes.some((p) => key.startsWith(p))) {
+    return 'cosmetic';
+  }
+  if (/^(Alola|Galar|Hisui|Paldea)/.test(forme)) return 'regional';
+  return 'form';
+};
 
 const KANTO_MAX = 151;
+
+// Generation of the SPECIES (National Dex ranges), used for display grouping so
+// regional forms sit beside their species. Showdown's per-form gen (s.gen) is
+// still used internally for availability rules.
+const GEN_BOUNDS = [151, 251, 386, 493, 649, 721, 809, 905, 1025];
+const speciesGen = (num: number) => GEN_BOUNDS.findIndex((max) => num <= max) + 1;
 
 const speciesWithHisuianForm = new Set(
   g9.species.all().filter((s) => s.forme === 'Hisui').map((s) => s.num)
@@ -123,9 +148,10 @@ for (const s of g9.species.all()) {
     speciesId: s.num,
     name: s.baseSpecies,
     formName: s.forme || null,
-    generation: s.gen,
+    generation: speciesGen(s.num),
     types: s.types.map((t) => t.toLowerCase()),
     games: (['sv', 'swsh', 'bdsp', 'pla', 'lgpe', 'go'] as GameId[]).filter((g) => games.has(g)),
+    formCategory: categorize(key, s.forme),
   });
 }
 
@@ -155,18 +181,28 @@ const expect = (key: string, check: (e: DexEntry) => boolean, desc: string) => {
   if (!check(e)) fail(`spot-check: ${key} — expected ${desc}, got ${JSON.stringify(e)}`);
 };
 
-expect('raichu-alola', (e) => e.generation === 7 && !e.games.includes('bdsp') && !e.games.includes('pla') && e.games.includes('lgpe'), 'gen 7, no bdsp/pla, lgpe yes');
+expect('raichu-alola', (e) => e.generation === 1 && e.formCategory === 'regional' && !e.games.includes('bdsp') && !e.games.includes('pla') && e.games.includes('lgpe'), 'species-gen 1 regional, no bdsp/pla, lgpe yes');
 expect('zoroark-hisui', (e) => e.games.includes('pla') && !e.games.includes('bdsp'), 'pla yes, bdsp no');
 expect('zoroark', (e) => !e.games.includes('pla') && e.games.includes('sv'), 'no pla, sv yes');
 expect('kingambit', (e) => e.games.includes('sv') && !e.games.includes('swsh'), 'sv only');
 expect('chandelure', (e) => e.games.includes('sv') && e.games.includes('swsh') && !e.games.includes('bdsp'), 'sv+swsh, not bdsp (gen 5)');
 expect('pikachu', (e) => e.games.includes('lgpe') && e.games.includes('bdsp') && e.games.includes('pla'), 'lgpe+bdsp+pla');
 expect('meltan', (e) => e.games.includes('go') && e.games.includes('lgpe'), 'go+lgpe');
-expect('ogerpon-wellspring', (e) => e.games.includes('sv'), 'sv');
-expect('giratina-origin', (e) => e.games.includes('pla'), 'pla');
+expect('giratina-origin', (e) => e.games.includes('pla') && e.formCategory === 'form', 'pla, form');
+expect('zygarde-10', (e) => e.formCategory === 'form', 'included as form');
+expect('vivillon-fancy', (e) => e.formCategory === 'cosmetic', 'cosmetic');
+expect('meowstic-f', (e) => e.formCategory === 'gender', 'gender');
+expect('wormadam-sandy', (e) => e.formCategory === 'form', 'form (distinct typing)');
+for (const gone of ['shaymin-sky', 'ogerpon-wellspring', 'kyurem-black', 'pichu-spikyeared', 'hoopa-unbound']) {
+  if (byKey.has(gone)) fail(`${gone} should be excluded (cannot exist in HOME)`);
+}
 
 const zeroGames = entries.filter((e) => e.games.length === 0);
+const catCount: Record<string, number> = {};
+for (const e of entries) catCount[e.formCategory] = (catCount[e.formCategory] ?? 0) + 1;
 console.log(`Entries: ${entries.length}`);
+console.log(`By category: ${JSON.stringify(catCount)}`);
+console.log(`'form' entries: ${entries.filter((e) => e.formCategory === 'form').map((e) => e.key).join(', ')}`);
 console.log(`Species covered: ${speciesSeen.size}/${MAX_SPECIES}`);
 console.log(`Skipped (requiredItem heuristic): ${skipped.length}`);
 if (skipped.length) console.log('  ' + skipped.join('\n  '));

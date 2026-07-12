@@ -1,12 +1,16 @@
 # HOME Dex Tracker
 
-A static web app for tracking Pokémon HOME dex completion — **Caught** (National Dex),
-**Living Dex** (one of every form), and **Shiny Dex** — across all 1025 species and
-their regional/alternate forms (1178 entries).
+A static web app for tracking Pokémon HOME dex completion — **Living Dex** (one of every
+form) and **Shiny Dex** — across all 1025 species and every form that can exist in HOME
+(1182 entries: regionals, distinct forms, gender differences, and cosmetic variants).
 
 ## Features
 
-- ✅ Three independent toggles per Pokémon/form: caught, living, shiny
+- ✅ Two independent toggles per Pokémon/form: living, shiny
+- 🧬 Form-category filter (Regional / Forms / Gender / Cosmetic) — cosmetic variants
+  (Vivillon patterns, Minior colours, …) are hidden by default; forms that cannot be
+  deposited in HOME (Shaymin-Sky, fusions, mask forms) are excluded entirely
+- 🔗 Click a Pokémon to open its Serebii page
 - 🔎 Filter by generation, type, completion status (per dex type), obtainable game, and name/number search
 - 🎮 Game availability chips per entry (Scarlet/Violet, Sword/Shield, BDSP, Legends: Arceus, Let's Go, GO) for planning catching sessions
 - 📊 Progress bars overall and per generation
@@ -40,8 +44,9 @@ regenerate it automatically, or run it directly:
 npm run generate-data
 ```
 
-- `scripts/overrides/form-rules.json` — which forms are included/excluded (battle-only,
-  cosmetic event forms, etc. are excluded; Ogerpon masks, Origin formes etc. are kept)
+- `scripts/overrides/form-rules.json` — which forms are included/excluded and how they
+  are categorized (regional / form / gender / cosmetic); forms that cannot exist in
+  HOME are excluded entirely
 - `scripts/overrides/hisui-dex.json` — Legends: Arceus roster
 - `scripts/overrides/go-unreleased.json` — species not yet released in Pokémon GO
 - `scripts/overrides/availability-overrides.json` — last-pass per-entry corrections

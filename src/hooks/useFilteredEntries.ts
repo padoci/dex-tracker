@@ -1,11 +1,14 @@
 import { useMemo } from 'react';
-import type { DexEntry, DexType, GameId, ProgressEntries } from '../types';
+import type { DexEntry, DexType, FormCategory, GameId, ProgressEntries } from '../types';
 
 export interface Filters {
   search: string;
   generations: Set<number>;
   types: Set<string>;
-  game: GameId | null;
+  /** Empty = any game; otherwise entry must be obtainable in AT LEAST ONE selected game. */
+  games: Set<GameId>;
+  /** Which non-base form categories are shown (base species are always shown). */
+  formCategories: Set<Exclude<FormCategory, 'base'>>;
   dexType: DexType;
   status: 'all' | 'caught' | 'missing';
 }
@@ -14,10 +17,20 @@ export const DEFAULT_FILTERS: Filters = {
   search: '',
   generations: new Set(),
   types: new Set(),
-  game: null,
-  dexType: 'caught',
+  games: new Set(),
+  formCategories: new Set(['regional', 'form', 'gender']),
+  dexType: 'living',
   status: 'all',
 };
+
+/** Entries in the currently-enabled form categories (base always included). */
+export function inEnabledCategories(entries: DexEntry[], filters: Filters): DexEntry[] {
+  return entries.filter(
+    (e) =>
+      e.formCategory === 'base' ||
+      filters.formCategories.has(e.formCategory as Exclude<FormCategory, 'base'>)
+  );
+}
 
 export function useFilteredEntries(
   entries: DexEntry[],
@@ -26,14 +39,14 @@ export function useFilteredEntries(
 ): DexEntry[] {
   return useMemo(() => {
     const search = filters.search.trim().toLowerCase();
-    return entries.filter((e) => {
+    return inEnabledCategories(entries, filters).filter((e) => {
       if (search) {
         const label = `${e.name} ${e.formName ?? ''}`.toLowerCase();
         if (!label.includes(search) && String(e.speciesId) !== search) return false;
       }
       if (filters.generations.size > 0 && !filters.generations.has(e.generation)) return false;
       if (filters.types.size > 0 && !e.types.some((t) => filters.types.has(t))) return false;
-      if (filters.game && !e.games.includes(filters.game)) return false;
+      if (filters.games.size > 0 && !e.games.some((g) => filters.games.has(g))) return false;
       if (filters.status !== 'all') {
         const done = progress[e.key]?.[filters.dexType] === true;
         if (filters.status === 'caught' && !done) return false;

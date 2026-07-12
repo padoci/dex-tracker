@@ -1,6 +1,6 @@
 import type { DexType, ExportFile, ProgressEntries } from '../types';
 
-const DEX_TYPES: DexType[] = ['caught', 'living', 'shiny'];
+const DEX_TYPES: DexType[] = ['living', 'shiny'];
 
 export function exportProgress(entries: ProgressEntries): void {
   const file: ExportFile = {
