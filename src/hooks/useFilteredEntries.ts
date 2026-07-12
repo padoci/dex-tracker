@@ -7,6 +7,8 @@ export interface Filters {
   types: Set<string>;
   /** Empty = any game; otherwise entry must be obtainable in AT LEAST ONE selected game. */
   games: Set<GameId>;
+  /** When true, only show entries that are DLC-gated (in a selected game, if any). */
+  dlcOnly: boolean;
   /** Which non-base form categories are shown (base species are always shown). */
   formCategories: Set<Exclude<FormCategory, 'base'>>;
   dexType: DexType;
@@ -18,6 +20,7 @@ export const DEFAULT_FILTERS: Filters = {
   generations: new Set(),
   types: new Set(),
   games: new Set(),
+  dlcOnly: false,
   formCategories: new Set(['regional', 'form', 'gender']),
   dexType: 'living',
   status: 'all',
@@ -50,6 +53,12 @@ export function useFilteredEntries(
       if (filters.generations.size > 0 && !filters.generations.has(e.generation)) return false;
       if (filters.types.size > 0 && !e.types.some((t) => filters.types.has(t))) return false;
       if (filters.games.size > 0 && !e.games.some((g) => filters.games.has(g))) return false;
+      if (filters.dlcOnly) {
+        const dlcGames = Object.keys(e.dlc ?? {}) as GameId[];
+        if (dlcGames.length === 0) return false;
+        // With a game filter active, the DLC gating must be in a selected game.
+        if (filters.games.size > 0 && !dlcGames.some((g) => filters.games.has(g))) return false;
+      }
       if (filters.status !== 'all') {
         const done = progress[e.key]?.[filters.dexType] === true;
         if (filters.status === 'caught' && !done) return false;

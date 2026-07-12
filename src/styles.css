@@ -394,6 +394,28 @@ summary:focus-visible {
   color: var(--muted);
 }
 
+/* DLC-gated availability: the species is only obtainable in this game through a
+   paid expansion. Marked with an accent outline and a small "DLC" superscript. */
+.game-chip-dlc {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dlc-mark {
+  font-size: 0.5rem;
+  font-weight: 700;
+  margin-left: 2px;
+  letter-spacing: 0.02em;
+  vertical-align: super;
+}
+
+/* "DLC only" filter chip keeps the accent identity when off, fills when on. */
+.chip-dlc:not(.chip-on) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Type colors (consumed via var(--type-c) by .type-badge and the filter chips) */
 .type-normal { --type-c: #d5d5c3; }
 .type-fire { --type-c: #f5b171; }

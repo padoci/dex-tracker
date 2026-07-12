@@ -17,6 +17,23 @@ export const DEX_TYPE_LABELS: Record<DexType, string> = {
   shiny: 'Shiny',
 };
 
+/** Paid expansions whose Pokédex is the only in-game source for some species. */
+export type DlcPack =
+  | 'Isle of Armor'
+  | 'Crown Tundra'
+  | 'Teal Mask'
+  | 'Indigo Disk'
+  | 'Mega Dimension';
+
+/** Which game each DLC pack belongs to, for labelling. */
+export const DLC_GAME: Record<DlcPack, GameId> = {
+  'Isle of Armor': 'swsh',
+  'Crown Tundra': 'swsh',
+  'Teal Mask': 'sv',
+  'Indigo Disk': 'sv',
+  'Mega Dimension': 'za',
+};
+
 export const FORM_CATEGORY_LABELS: Record<Exclude<FormCategory, 'base'>, string> = {
   regional: 'Regional',
   form: 'Alternate',
@@ -36,6 +53,12 @@ export interface DexEntry {
   types: string[];
   /** Games this entry can be obtained in (approximate; see README). */
   games: GameId[];
+  /**
+   * For games where the species is obtainable in-game only through a paid
+   * expansion, maps that game id to the DLC pack name. Always a subset of
+   * `games`. Absent when no DLC gating applies.
+   */
+  dlc?: Partial<Record<GameId, DlcPack>>;
   formCategory: FormCategory;
 }
 

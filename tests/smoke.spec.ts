@@ -73,6 +73,27 @@ test('Legends: Z-A availability is filterable', async ({ page }) => {
   await expect(page.locator('.card[data-key="floette-eternal"]')).toBeAttached();
 });
 
+test('DLC-gated availability is marked and filterable', async ({ page }) => {
+  await page.goto('/');
+  // Kantonian Tauros is obtainable in SwSh only via the Isle of Armor DLC.
+  await page.getByLabel('Search').fill('tauros');
+  const swshChip = page.locator('.card[data-key="tauros"] .game-swsh');
+  await expect(swshChip).toHaveClass(/game-chip-dlc/);
+  await expect(swshChip.locator('.dlc-mark')).toHaveText('DLC');
+
+  // A base-Paldea species (Lechonk) carries no DLC mark on its SV chip.
+  await page.getByLabel('Search').fill('lechonk');
+  await expect(page.locator('.card[data-key="lechonk"] .game-sv')).not.toHaveClass(
+    /game-chip-dlc/
+  );
+
+  // The "DLC only" filter keeps DLC-gated species and drops the rest.
+  await page.getByLabel('Search').fill('');
+  await page.getByRole('button', { name: 'DLC only', exact: true }).click();
+  await expect(page.locator('.card[data-key="tauros"]')).toBeAttached();
+  await expect(page.locator('.card[data-key="lechonk"]')).toHaveCount(0);
+});
+
 test('multiple game chips filter with OR semantics', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: "Let's Go", exact: true }).click();

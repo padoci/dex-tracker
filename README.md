@@ -13,8 +13,9 @@ Alcremie creams — Alcremie sweet decorations are not tracked separately).
   (Vivillon patterns, Minior colours, …) are hidden by default; forms that cannot be
   deposited in HOME (Shaymin-Sky, fusions, mask forms) are excluded entirely
 - 🔗 Click a Pokémon to open its Serebii page
-- 🔎 Filter by generation, type, completion status (per dex type), obtainable game, and name/number search
+- 🔎 Filter by generation, type, completion status (per dex type), obtainable game, DLC gating, and name/number search
 - 🎮 Game availability chips per entry (Legends: Z-A, Scarlet/Violet, Sword/Shield, BDSP, Legends: Arceus, Let's Go, GO) for planning catching sessions
+- 🧩 **DLC markers** — a game chip is flagged `DLC` when the species is obtainable in that game *only* through a paid expansion (SwSh: Isle of Armor / Crown Tundra; SV: Teal Mask / Indigo Disk; Legends: Z-A: Mega Dimension), with the pack named on hover; a "DLC only" filter isolates them
 - 📊 Progress bars overall and per generation
 - 💾 Progress lives in your browser's localStorage, with JSON export/import backup
 - 🚫 No backend, no account — deployable as plain static files (GitHub Pages workflow included)
@@ -50,9 +51,19 @@ npm run generate-data
   are categorized (regional / form / gender / cosmetic); forms that cannot exist in
   HOME are excluded entirely
 - `scripts/overrides/hisui-dex.json` — Legends: Arceus roster
-- `scripts/overrides/za-dex.json` — Legends: Z-A (Lumiose City) roster
+- `scripts/overrides/za-dex.json` — base Legends: Z-A (Lumiose City) roster
 - `scripts/overrides/go-unreleased.json` — species not yet released in Pokémon GO
 - `scripts/overrides/availability-overrides.json` — last-pass per-entry corrections
+- `scripts/overrides/dlc-availability.json` — per-entry DLC gating: which game each
+  species is obtainable in *only* through a paid expansion, mapped to the pack name.
+  generate-data adds the game to the entry (a Mega Dimension–only species has no
+  other route to its `za` flag) and records it in the entry's `dlc` map; cosmetic
+  formes inherit their base species' marks
+
+The game rosters and DLC gating (Z-A base + Mega Dimension, SwSh/SV expansion dexes)
+are reconciled against **Austin John Plays' Pokémon HOME Living Dex Organizer 1.4
+(PLZA)**, whose per-species Pokédex columns tag each entry with the sub-dex it appears
+in (base game vs. each DLC).
 
 Sprites are hotlinked from Pokémon Showdown's HOME-style render set at runtime, with a
 placeholder fallback when an image is unavailable.
@@ -68,11 +79,16 @@ that game's era*:
 - Legends: Arceus is granted only to base/Hisuian formes of Hisui-dex species; alternate
   formes that are genuinely catchable there (White-Striped Basculin, Origin trio, …) are
   listed explicitly in `availability-overrides.json`.
-- The Legends: Z-A roster (`za-dex.json`) is best-effort curation — the Kalos natives,
-  starter trios, and Mega-capable families are reliable; verify the long tail against a
-  full Lumiose Pokédex listing and correct with one-line edits. Eternal Flower Floette
-  (obtainable in Z-A) is tracked as a form.
+- The Legends: Z-A roster (`za-dex.json`) is the base Lumiose City Pokédex, reconciled
+  against the organizer sheet; the Mega Dimension DLC roster lives in
+  `dlc-availability.json` (each such species gets the `za` flag plus a `Mega Dimension`
+  DLC mark). Eternal Flower Floette (base Lumiose dex) is tracked as a form; event-Cap
+  Pikachus are cosmetic and excluded from Z-A.
+- A `DLC` mark means *in-game obtainability* is gated behind an expansion. A species may
+  still be HOME-transferable into the base game — the mark reflects "you need the DLC to
+  catch it there", which is what matters for planning. Version exclusives within a DLC
+  pair are not distinguished.
 - Pokémon GO availability is coarse (events/regionals rotate); edit
   `go-unreleased.json` as releases catch up.
-- Corrections are one-line edits to `availability-overrides.json` followed by
-  `npm run generate-data`.
+- Corrections are one-line edits to `availability-overrides.json` / `dlc-availability.json`
+  followed by `npm run generate-data`.
