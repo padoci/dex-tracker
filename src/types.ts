@@ -41,7 +41,7 @@ export const DLC_GAME: Record<DlcPack, GameId> = {
 export type Scope = 'living' | 'regional' | 'forms';
 
 export const SCOPE_LABELS: Record<Scope, string> = {
-  living: 'Living Dex (1025)',
+  living: 'Living Dex',
   regional: 'Living + Regional',
   forms: 'All Forms',
 };
