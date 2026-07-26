@@ -32,7 +32,7 @@ separately).
 npm install
 npm run dev        # local dev server
 npm run build      # type-check + production build to dist/
-npm test           # Playwright smoke tests against a preview build
+npm test           # builds, then runs Playwright smoke tests against the preview
 ```
 
 To publish on GitHub Pages: enable Pages (source: GitHub Actions) in the repo settings;

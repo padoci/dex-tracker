@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import pokedex from './data/pokedex.json';
 import {
-  DEFAULT_FILTERS,
+  defaultFilters,
   inScope,
   useFilteredEntries,
   type Filters,
@@ -18,7 +18,7 @@ const dataset = pokedex as Dataset;
 const allEntries: DexEntry[] = dataset.entries;
 
 export default function App() {
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<Filters>(defaultFilters);
   const progress = useProgressStore((s) => s.entries);
   const validKeys = useMemo(() => new Set(allEntries.map((e) => e.key)), []);
 

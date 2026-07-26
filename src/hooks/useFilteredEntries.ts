@@ -19,16 +19,19 @@ export interface Filters {
   status: 'all' | 'caught' | 'missing';
 }
 
-export const DEFAULT_FILTERS: Filters = {
-  search: '',
-  generations: new Set(),
-  types: new Set(),
-  games: new Set(),
-  dlc: 'all',
-  scope: 'living',
-  dexType: 'living',
-  status: 'all',
-};
+/** Fresh default filters — a factory so callers never share the Set instances. */
+export function defaultFilters(): Filters {
+  return {
+    search: '',
+    generations: new Set(),
+    types: new Set(),
+    games: new Set(),
+    dlc: 'all',
+    scope: 'living',
+    dexType: 'living',
+    status: 'all',
+  };
+}
 
 /** Entries included in the selected dex scope. */
 export function inScope(entries: DexEntry[], scope: Scope): DexEntry[] {
