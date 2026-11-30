@@ -8,6 +8,7 @@ import {
 } from './hooks/useFilteredEntries';
 import { useStats } from './hooks/useStats';
 import { useProgressStore } from './store/progressStore';
+import { useAutoSync } from './store/sync';
 import type { Dataset, DexEntry } from './types';
 import { Header } from './components/Header';
 import { FilterBar } from './components/FilterBar';
@@ -18,6 +19,7 @@ const dataset = pokedex as Dataset;
 const allEntries: DexEntry[] = dataset.entries;
 
 export default function App() {
+  useAutoSync();
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const progress = useProgressStore((s) => s.entries);
   const validKeys = useMemo(() => new Set(allEntries.map((e) => e.key)), []);
