@@ -98,3 +98,22 @@ that game's era*:
   `go-unreleased.json` as releases catch up.
 - Corrections are one-line edits to `availability-overrides.json` / `dlc-availability.json`
   followed by `npm run generate-data`.
+
+## Cross-device sync (optional)
+
+Progress is always saved in `localStorage`. To also sync between devices without any sign-in,
+deploy the small Cloudflare Worker in `worker/` (KV storage, free tier, no inactivity pause):
+
+```bash
+cd worker && npm install
+npx wrangler kv namespace create PROGRESS   # paste the printed id into wrangler.toml
+npx wrangler deploy                         # prints https://dex-tracker-sync.<acct>.workers.dev
+```
+
+Then set a GitHub repo **variable** `SYNC_URL` to that URL (Settings → Secrets and variables →
+Actions → Variables) and redeploy the site. For local dev, put `VITE_SYNC_URL=<url>` in `.env.local`.
+Optionally set `ALLOWED_ORIGIN` in `worker/wrangler.toml` to your Pages origin.
+
+In the app, click **Enable sync** on one device, then **Show code** and enter it via **Use sync code**
+on the others. The code is the only credential — anyone holding it can edit your progress.
+Devices merge by union, so un-marking a Pokémon on one device won't remove it on another.

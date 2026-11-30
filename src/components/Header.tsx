@@ -4,6 +4,7 @@ import { DEX_TYPE_LABELS, type DexType } from '../types';
 import { exportProgress, parseImport } from '../store/exportImport';
 import { useProgressStore } from '../store/progressStore';
 import { ProgressBar } from './ProgressBar';
+import { SyncControls } from './SyncControls';
 
 const DEX_TYPES: DexType[] = ['living', 'shiny'];
 
@@ -52,6 +53,7 @@ export function Header({ stats, validKeys }: { stats: Stats; validKeys: Set<stri
           />
         </div>
       </div>
+      <SyncControls />
       {message && (
         <p className="header-message" role="status">
           {message}

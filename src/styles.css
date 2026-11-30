@@ -499,3 +499,24 @@ summary:focus-visible {
   border-top: 1px solid var(--border);
   padding-top: 12px;
 }
+
+.sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.sync-note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.sync-code {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  margin: 0;
+}
+.sync-code code {
+  word-break: break-all;
+  user-select: all;
+}
